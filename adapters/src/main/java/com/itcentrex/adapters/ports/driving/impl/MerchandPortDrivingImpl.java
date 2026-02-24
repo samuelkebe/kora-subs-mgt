@@ -1,0 +1,21 @@
+package com.itcentrex.adapters.ports.driving.impl;
+
+
+import com.itcentrex.adapters.models.MerchandEntity;
+import com.itcentrex.adapters.ports.driving.repositories.MerchantEntityRepo;
+import com.itcentrex.domain.models.paySky.Merchand;
+import com.itcentrex.domain.ports.driving.MerchandPortDriving;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+public class MerchandPortDrivingImpl implements MerchandPortDriving {
+	@Autowired
+	private MerchantEntityRepo merchantEntityRepo;
+
+
+	@Override
+	public void saveMerchand(Merchand merchand) {
+		merchantEntityRepo.save(MerchandEntity.toEntity(merchand));
+	}
+}
