@@ -1,7 +1,7 @@
 package com.itcentrex.adapters.ports.driving.impl;
 
 
-import com.itcentrex.adapters.models.MerchandEntity;
+import com.itcentrex.adapters.entites.MerchandEntity;
 import com.itcentrex.adapters.ports.driving.repositories.MerchantEntityRepo;
 import com.itcentrex.domain.models.paySky.Merchand;
 import com.itcentrex.domain.ports.driving.MerchandPortDriving;

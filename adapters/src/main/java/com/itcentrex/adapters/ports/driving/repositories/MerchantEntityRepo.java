@@ -1,6 +1,6 @@
 package com.itcentrex.adapters.ports.driving.repositories;
 
-import com.itcentrex.adapters.models.MerchandEntity;
+import com.itcentrex.adapters.entites.MerchandEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

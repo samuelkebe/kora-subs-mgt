@@ -4,7 +4,7 @@ package com.itcentrex.adapters.ports.driver.facades;
 import com.itcentrex.domain.models.paySky.Bank;
 import com.itcentrex.domain.models.paySky.CategoryCode;
 import com.itcentrex.domain.models.paySky.Coutries;
-import com.itcentrex.domain.ports.driver.paySky.MerchandPortDriver;
+import com.itcentrex.domain.ports.driver.MerchandPortDriver;
 import com.itcentrex.domain.requests.MerchantRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;

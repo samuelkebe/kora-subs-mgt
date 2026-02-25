@@ -1,4 +1,4 @@
-package com.itcentrex.domain.ports.driver.paySky;
+package com.itcentrex.domain.ports.driver;
 
 
 import com.itcentrex.domain.requests.PayByCarteRequest;

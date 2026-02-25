@@ -7,7 +7,7 @@ import com.itcentrex.domain.models.paySky.Bank;
 import com.itcentrex.domain.models.paySky.CategoryCode;
 import com.itcentrex.domain.models.paySky.Coutries;
 import com.itcentrex.domain.models.paySky.Merchand;
-import com.itcentrex.domain.ports.driver.paySky.MerchandPortDriver;
+import com.itcentrex.domain.ports.driver.MerchandPortDriver;
 import com.itcentrex.domain.ports.driving.MerchandPortDriving;
 import com.itcentrex.domain.ports.driving.paySky.PaySkyRecipient;
 import com.itcentrex.domain.requests.MerchantRequest;

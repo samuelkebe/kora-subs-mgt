@@ -1,7 +1,7 @@
 package com.itcentrex.adapters.ports.driver.facades;
 
 
-import com.itcentrex.domain.ports.driver.paySky.PaymentPortDriver;
+import com.itcentrex.domain.ports.driver.PaymentPortDriver;
 import com.itcentrex.domain.requests.PayByCarteRequest;
 import com.itcentrex.domain.requests.PayByQrRequest;
 import com.itcentrex.domain.requests.RefundTransactionsRequest;

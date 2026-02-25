@@ -1,4 +1,4 @@
-package com.itcentrex.adapters.models;
+package com.itcentrex.adapters.entites;
 import com.itcentrex.domain.models.paySky.Merchand;
 import jakarta.persistence.*;
 import lombok.*;
@@ -34,6 +34,7 @@ public class MerchandEntity {
 	private String merchandId;
 	private String terminalId;
 	private String DecryptedMerchantSecureKey;
+
 
 	public static MerchandEntity toEntity(Merchand merchand) {
 		return MerchandEntity.builder()
