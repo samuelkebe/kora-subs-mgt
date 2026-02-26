@@ -32,13 +32,13 @@ public interface UtilisateurRepository extends JpaRepository<UtilisateurEntity, 
     int countByLogin(String login);
 
 
-    /**
-     * Compter le nombre UtilisateurEntity avec le code d'exploitant
-     *
-     * @param codeExploitant
-     * @return
-     */
-    int countByCodeExploitant(String codeExploitant);
+//    /**
+//     * Compter le nombre UtilisateurEntity avec le code d'exploitant
+//     *
+//     * @param codeExploitant
+//     * @return
+//     */
+//    int countByCodeExploitant(String codeExploitant);
 
 
     @Query("SELECT u FROM UtilisateurEntity u WHERE u.deletedAt is null")

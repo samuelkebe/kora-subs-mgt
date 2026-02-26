@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface MerchandPortDriver {
 
-	void enrolerMarchand(MerchantRequest merchantRequest);
+	String enrolerMarchand(MerchantRequest merchantRequest);
 	List<CategoryCode> getCategoryCodes();
 	List<Coutries> getCountriesWithCities();
 

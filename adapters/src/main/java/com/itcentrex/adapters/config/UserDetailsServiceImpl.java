@@ -29,13 +29,13 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
 
 		// Convertir les rôles en GrantedAuthority
-		List<SimpleGrantedAuthority> authority = Collections.singletonList(new SimpleGrantedAuthority(user.get().getRole().name()));
+//		List<SimpleGrantedAuthority> authority = Collections.singletonList(new SimpleGrantedAuthority(user.get().getRole().name()));
 
 		return new ApplicationUtilisateur.Builder()
 				.id(user.get().getId())
 				.login(user.get().getLogin())
 				.password(user.get().getPassword())
-				.roles(authority)
+//				.roles(authority)
 				.build();
 	}
 }

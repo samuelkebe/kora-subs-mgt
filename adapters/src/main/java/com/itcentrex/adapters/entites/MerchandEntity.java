@@ -13,6 +13,8 @@ public class MerchandEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
+	@Column(length = 50)
+	private  String refMerchant;
 	private String bankMerchantAdminUserName;
 	private String merchantName;
 	private String fullName;
@@ -34,11 +36,12 @@ public class MerchandEntity {
 	private String merchandId;
 	private String terminalId;
 	private String DecryptedMerchantSecureKey;
-
-
+	@ManyToOne
+	private UtilisateurEntity utilisateur;
 	public static MerchandEntity toEntity(Merchand merchand) {
 		return MerchandEntity.builder()
 				.id(merchand.getId())
+				.refMerchant(merchand.getRefMerchant())
 				.bankId(merchand.getBankId())
 				.merchantName(merchand.getMerchantName())
 				.fullName(merchand.getFullName())
@@ -51,6 +54,7 @@ public class MerchandEntity {
 				.merchandId(merchand.getMerchantId())
 				.terminalId(merchand.getTerminalId())
 				.DecryptedMerchantSecureKey(merchand.getDecryptedMerchantSecureKey())
+				.utilisateur(merchand.getUtilisateur() == null ? null : UtilisateurEntity.toEntity(merchand.getUtilisateur()))
 				.build();
 	}
 
@@ -58,6 +62,7 @@ public class MerchandEntity {
 		return new Merchand.Builder()
 				.id(id)
 				.bankId(bankId)
+				.refMerchant(refMerchant)
 				.merchantName(merchantName)
 				.fullName(fullName)
 				.categoryCodeId(categoryCodeId)
@@ -69,6 +74,7 @@ public class MerchandEntity {
 				.merchantId(merchandId)
 				.terminalId(terminalId)
 				.decryptedMerchantSecureKey(DecryptedMerchantSecureKey)
+				.utilisateur(utilisateur.toDomain())
 				.build();
 	}
 }

@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @ToString
-@Table(name = "user")
+@Table(name = "utilisateur")
 public class UtilisateurEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,7 +24,6 @@ public class UtilisateurEntity {
     private LocalDateTime dateDernConnexion;
     private LocalDateTime dateDernModification;
     private String login;
-    private String codeExploitant;
     private String nom;
     private String prenom;
     private String password;
@@ -34,9 +33,9 @@ public class UtilisateurEntity {
     @Enumerated(EnumType.STRING)
     private Role role;
     @Column(unique = true)
-    private String refAbonnement;
-    private Integer idAbonnement;
     private boolean isFisrtConnection;
+    @Column(unique = true, length = 25)
+    private String refMarchand;
 
     public UtilisateurEntity() {
     }

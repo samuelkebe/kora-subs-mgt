@@ -1,7 +1,11 @@
 package com.itcentrex.domain.models.paySky;
 
+import com.itcentrex.domain.models.Utilisateur;
+
 public class Merchand {
 	private Integer id;
+	private  String refMerchant;
+
 	private String bankMerchantAdminUserName;
 	private String merchantName;
 	private Integer bankId;
@@ -23,9 +27,11 @@ public class Merchand {
 	private String merchantId;
 	private String terminalId;
 	private String decryptedMerchantSecureKey;
+	private Utilisateur utilisateur;
 
 	private Merchand(Builder builder) {
 		setId(builder.id);
+		setRefMerchant(builder.refMerchant);
 		setBankMerchantAdminUserName(builder.bankMerchantAdminUserName);
 		setMerchantName(builder.merchantName);
 		setBankId(builder.bankId);
@@ -46,6 +52,15 @@ public class Merchand {
 		setMerchantId(builder.merchantId);
 		setTerminalId(builder.terminalId);
 		setDecryptedMerchantSecureKey(builder.decryptedMerchantSecureKey);
+		setUtilisateur(builder.utilisateur);
+	}
+
+	public String getRefMerchant() {
+		return refMerchant;
+	}
+
+	public void setRefMerchant(String refMerchant) {
+		this.refMerchant = refMerchant;
 	}
 
 	public Integer getId() {
@@ -218,9 +233,17 @@ public class Merchand {
 		this.decryptedMerchantSecureKey = decryptedMerchantSecureKey;
 	}
 
+	public Utilisateur getUtilisateur() {
+		return utilisateur;
+	}
+
+	public void setUtilisateur(Utilisateur utilisateur) {
+		this.utilisateur = utilisateur;
+	}
 
 	public static final class Builder {
 		private Integer id;
+		private String refMerchant;
 		private String bankMerchantAdminUserName;
 		private String merchantName;
 		private Integer bankId;
@@ -241,12 +264,18 @@ public class Merchand {
 		private String merchantId;
 		private String terminalId;
 		private String decryptedMerchantSecureKey;
+		private Utilisateur utilisateur;
 
 		public Builder() {
 		}
 
 		public Builder id(Integer val) {
 			id = val;
+			return this;
+		}
+
+		public Builder refMerchant(String val) {
+			refMerchant = val;
 			return this;
 		}
 
@@ -347,6 +376,11 @@ public class Merchand {
 
 		public Builder decryptedMerchantSecureKey(String val) {
 			decryptedMerchantSecureKey = val;
+			return this;
+		}
+
+		public Builder utilisateur(Utilisateur val) {
+			utilisateur = val;
 			return this;
 		}
 

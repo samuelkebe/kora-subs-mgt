@@ -15,7 +15,7 @@ public class MerchandPortDrivingImpl implements MerchandPortDriving {
 
 
 	@Override
-	public void saveMerchand(Merchand merchand) {
-		merchantEntityRepo.save(MerchandEntity.toEntity(merchand));
+	public Merchand saveMerchand(Merchand merchand) {
+		return 	merchantEntityRepo.save(MerchandEntity.toEntity(merchand)).toDomain();
 	}
 }

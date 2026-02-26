@@ -5,5 +5,5 @@ import com.itcentrex.domain.models.paySky.Merchand;
 
 public interface MerchandPortDriving {
 
-	void saveMerchand(Merchand merchand);
+	Merchand saveMerchand(Merchand merchand);
 }

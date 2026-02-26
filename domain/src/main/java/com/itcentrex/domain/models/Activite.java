@@ -7,7 +7,6 @@ public class Activite {
     private String libelle;
     private String description;
     private TypeActivite type;
-    private String refAbonnement;
     private Terminal terminal;
 
 
@@ -18,7 +17,6 @@ public class Activite {
         setLibelle(builder.libelle);
         setDescription(builder.description);
         setType(builder.type);
-        setRefAbonnement(builder.refAbonnement);
         setTerminal(builder.terminal);
     }
 
@@ -47,13 +45,7 @@ public class Activite {
         this.type = type;
     }
 
-    public String getRefAbonnement() {
-        return refAbonnement;
-    }
 
-    public void setRefAbonnement(String refAbonnement) {
-        this.refAbonnement = refAbonnement;
-    }
 
     public Terminal getTerminal() {
         return terminal;
@@ -69,7 +61,6 @@ public class Activite {
                 "libelle='" + libelle + '\'' +
                 ", description='" + description + '\'' +
                 ", type=" + type +
-                ", refAbonnement='" + refAbonnement + '\'' +
                 ", terminal=" + terminal +
                 '}';
     }
@@ -78,7 +69,6 @@ public class Activite {
         private String libelle;
         private String description;
         private TypeActivite type;
-        private String refAbonnement;
         private Terminal terminal;
 
         public Builder() {
@@ -99,10 +89,6 @@ public class Activite {
             return this;
         }
 
-        public Builder refAbonnement(String val) {
-            refAbonnement = val;
-            return this;
-        }
 
         public Builder terminal(Terminal val) {
             terminal = val;

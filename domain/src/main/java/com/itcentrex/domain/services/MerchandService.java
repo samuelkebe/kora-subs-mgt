@@ -8,10 +8,12 @@ import com.itcentrex.domain.models.paySky.CategoryCode;
 import com.itcentrex.domain.models.paySky.Coutries;
 import com.itcentrex.domain.models.paySky.Merchand;
 import com.itcentrex.domain.ports.driver.MerchandPortDriver;
+import com.itcentrex.domain.ports.driver.UtilisateurPortDriving;
 import com.itcentrex.domain.ports.driving.MerchandPortDriving;
 import com.itcentrex.domain.ports.driving.paySky.PaySkyRecipient;
 import com.itcentrex.domain.requests.MerchantRequest;
 import com.itcentrex.domain.responses.MerchantSuccessResponse;
+import com.itcentrex.domain.utils.AppUtils;
 
 import java.util.List;
 
@@ -20,6 +22,7 @@ public class MerchandService implements MerchandPortDriver {
 
     private final MerchandPortDriving merchandPortDriving;
     private final PaySkyRecipient paySkyRecipient;
+    private final UtilisateurPortDriving utilisateurPortDriving;
     static  List<String> uemoaCodesIso =List.of(
             "BEN",
             "BFA",
@@ -30,9 +33,10 @@ public class MerchandService implements MerchandPortDriver {
             "SEN",
             "TGO");
 
-    public MerchandService(MerchandPortDriving merchandPortDriving, PaySkyRecipient paySkyRecipient) {
+    public MerchandService(MerchandPortDriving merchandPortDriving, PaySkyRecipient paySkyRecipient, UtilisateurPortDriving utilisateurPortDriving) {
         this.merchandPortDriving = merchandPortDriving;
         this.paySkyRecipient = paySkyRecipient;
+        this.utilisateurPortDriving = utilisateurPortDriving;
     }
 
     private static void validateMerchant(MerchantRequest merchantRequest) {
@@ -85,6 +89,7 @@ public class MerchandService implements MerchandPortDriver {
     private static Merchand buildMarchandToSave(MerchantRequest merchantRequest, MerchantSuccessResponse merchandResponse) {
 
         return new Merchand.Builder()
+                .refMerchant(AppUtils.generateReference("MER-"))
                 .address1(merchantRequest.getAddress1())
                 .contactPersonMobile(merchantRequest.getContactPersonMobile())
                 .email(merchantRequest.getEmail())
@@ -104,7 +109,7 @@ public class MerchandService implements MerchandPortDriver {
     }
 
     @Override
-    public void enrolerMarchand(MerchantRequest merchantRequest) {
+    public String enrolerMarchand(MerchantRequest merchantRequest) {
         System.out.println("enrolerMarchand MerchantRequest  :::: " + merchantRequest);
         validateMerchant(merchantRequest);
 
@@ -114,14 +119,11 @@ public class MerchandService implements MerchandPortDriver {
         merchantRequest.setMerchantUserCanRefund(true);
 
         MerchantSuccessResponse merchandResponse = paySkyRecipient.createMerchandRequest(merchantRequest);
-
         System.out.println("MerchantSuccessResponse ::::::::::: " + merchandResponse.toString());
-
-
         chekMerchantResponse(merchandResponse);
-
         Merchand merchandToSave = buildMarchandToSave(merchantRequest, merchandResponse);
-        merchandPortDriving.saveMerchand(merchandToSave);
+        Merchand merchandSaved = merchandPortDriving.saveMerchand(merchandToSave);
+        return merchandSaved.getRefMerchant();
     }
 
     @Override

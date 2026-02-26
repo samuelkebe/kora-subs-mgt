@@ -1,12 +1,15 @@
 package com.itcentrex.adapters.config;
 
 
+import com.itcentrex.adapters.entites.MerchandEntity;
 import com.itcentrex.adapters.entites.UtilisateurEntity;
+import com.itcentrex.adapters.ports.driving.repositories.MerchantEntityRepo;
 import com.itcentrex.adapters.ports.driving.repositories.UtilisateurRepository;
 import com.itcentrex.adapters.requestModel.SignUpRequest;
 import com.itcentrex.adapters.requestModel.UpdateUserPasswordForgetRequest;
 import com.itcentrex.adapters.requestModel.UpdateUserPasswordRequest;
 import com.itcentrex.adapters.responseModel.LoginResponse;
+import com.itcentrex.adapters.responseModel.MerchantResponse;
 import com.itcentrex.domain.exceptions.BadRequestException;
 import com.itcentrex.domain.models.Utilisateur;
 import com.itcentrex.domain.ports.driving.GererUtilisateurPortDriver;
@@ -17,6 +20,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -35,16 +39,18 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final GererUtilisateurPortDriver gererUtilisateurPortDriver;
+    private final MerchantEntityRepo merchantEntityRepo;
 
-    public AuthService(UtilisateurRepository userRepo, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager, GererUtilisateurPortDriver gererUtilisateurPortDriver) {
+    public AuthService(UtilisateurRepository userRepo, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager, GererUtilisateurPortDriver gererUtilisateurPortDriver, MerchantEntityRepo merchantEntityRepo) {
         this.userRepo = userRepo;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
         this.gererUtilisateurPortDriver = gererUtilisateurPortDriver;
+        this.merchantEntityRepo = merchantEntityRepo;
     }
 
 
-    public void singup(SignUpRequest signUpRequest) {
+    public UtilisateurEntity singup(SignUpRequest signUpRequest) {
 
         Optional<UtilisateurEntity> user = userRepo.findByLogin(signUpRequest.getLogin());
         if (user.isPresent())
@@ -52,17 +58,15 @@ public class AuthService {
         String hashedPassword = passwordEncoder.encode(signUpRequest.getPassword());
 
         UtilisateurEntity newUser = UtilisateurEntity.builder()
-                .nom(signUpRequest.getNom().toUpperCase())
-                .prenom(signUpRequest.getPrenom().toUpperCase())
+//                .nom(signUpRequest.getNom().toUpperCase())
+//                .prenom(signUpRequest.getPrenom().toUpperCase())
                 .login(signUpRequest.getLogin())
                 .password(hashedPassword)
-                .refAbonnement(signUpRequest.getRefAbonnement())
                 .role(signUpRequest.getRole())
                 .isFisrtConnection(true)
                 .createdAt(LocalDateTime.now())
                 .build();
-
-        userRepo.save(newUser);
+       return userRepo.save(newUser);
     }
 
     public LoginResponse login(String login, String password, String terminalId, String terminalModel, String terminalMarque, String terminalIp) throws AccessDeniedException {
@@ -71,14 +75,12 @@ public class AuthService {
             if (user.isEmpty()) throw new BadRequestException("Aucun utilisateur trouvé avec ce login");
             Authentication authenticate;
             authenticate = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(login, password));
-
-
             ApplicationUtilisateur principal = (ApplicationUtilisateur) authenticate.getPrincipal();
             System.out.println("ApplicationUtilisateur:::::::" + principal);
             Map<String, Object> claims = new HashMap<>();
             claims.put("username", principal.getUsername());
             claims.put("userId", principal.getId());
-            claims.put("roles", user.get().getRole());
+//            claims.put("roles", user.get().getRole());
             String accessToken = JwtHelper.generateAccessToken(login, claims);
             String refreshToken = JwtHelper.generateRefreshToken(login);
 
@@ -91,7 +93,6 @@ public class AuthService {
                     .build();
 
             user.get().setDateDernConnexion(LocalDateTime.now());
-
             user.get().setFisrtConnection(false);
             userRepo.save(user.get());
 //            saveActivite(login, terminalId, terminalModel, terminalMarque, terminalIp, user.get().getRefAbonnement());
@@ -184,5 +185,26 @@ public class AuthService {
             e.printStackTrace();
             throw e;
         }
+    }
+
+    public MerchantResponse getUserConnected() {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null || !authentication.isAuthenticated()
+                || "anonymousUser".equals(authentication.getPrincipal())) {
+            throw new AccessDeniedException("Utilisateur non connecté");
+        }
+
+        ApplicationUtilisateur appUser = (ApplicationUtilisateur) authentication.getPrincipal();
+
+        System.out.println(" user connected ***" + appUser.getUsername() + " *** with id: " + appUser.getId());
+
+        Optional<UtilisateurEntity> utilisateur = userRepo.findByLogin(appUser.getUsername());
+        System.out.println("Utilisateur trouvé: " + utilisateur);
+        if (utilisateur.isEmpty()) throw new AccessDeniedException("Aucun utilisateur trouvé avec ce login");
+        MerchandEntity merchandEntity = merchantEntityRepo.findByUserId(utilisateur.get().getId()).orElseThrow(() -> new AccessDeniedException("Aucun marchand trouvé pour cet utilisateur"));
+
+        return  MerchantResponse.toResponse(merchandEntity);
     }
 }

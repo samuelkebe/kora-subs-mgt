@@ -20,6 +20,7 @@ public class Utilisateur implements Serializable {
 	private Boolean statutActif;
 	private Role role;
     private boolean isFisrtConnection;
+    private String refMarchand;
 
 	public Utilisateur() {
 	}
@@ -35,9 +36,10 @@ public class Utilisateur implements Serializable {
         setDatePasswordExpire(builder.datePasswordExpire);
         setStatutActif(builder.statutActif);
         setRole(builder.role);
-
         setFisrtConnection(builder.isFisrtConnection);
+        setRefMarchand(builder.refMarchand);
     }
+
 
     public boolean isFisrtConnection() {
         return isFisrtConnection;
@@ -132,9 +134,13 @@ public class Utilisateur implements Serializable {
 		this.role = role;
 	}
 
+    public String getRefMarchand() {
+        return refMarchand;
+    }
 
-
-
+    public void setRefMarchand(String refMarchand) {
+        this.refMarchand = refMarchand;
+    }
 
     @Override
     public String toString() {
@@ -153,87 +159,82 @@ public class Utilisateur implements Serializable {
                 '}';
     }
 
-
     public static final class Builder {
         private Integer id;
         private LocalDateTime createdAt;
         private LocalDateTime deletedAt;
         private LocalDateTime dateDernConnexion;
         private LocalDateTime dateDernModification;
-        private String email;
         private String login;
         private String password;
         private LocalDateTime datePasswordExpire;
         private Boolean statutActif;
         private Role role;
         private boolean isFisrtConnection;
+        private String refMarchand;
 
         public Builder() {
         }
 
-
-        public Builder id(Integer id) {
-            this.id = id;
+        public Builder id(Integer val) {
+            id = val;
             return this;
         }
 
-        public Builder createdAt(LocalDateTime createdAt) {
-            this.createdAt = createdAt;
+        public Builder createdAt(LocalDateTime val) {
+            createdAt = val;
             return this;
         }
 
-        public Builder deletedAt(LocalDateTime deletedAt) {
-            this.deletedAt = deletedAt;
+        public Builder deletedAt(LocalDateTime val) {
+            deletedAt = val;
             return this;
         }
 
-        public Builder dateDernConnexion(LocalDateTime dateDernConnexion) {
-            this.dateDernConnexion = dateDernConnexion;
+        public Builder dateDernConnexion(LocalDateTime val) {
+            dateDernConnexion = val;
             return this;
         }
 
-        public Builder dateDernModification(LocalDateTime dateDernModification) {
-            this.dateDernModification = dateDernModification;
+        public Builder dateDernModification(LocalDateTime val) {
+            dateDernModification = val;
             return this;
         }
 
-        public Builder email(String email) {
-            this.email = email;
+        public Builder login(String val) {
+            login = val;
             return this;
         }
 
-        public Builder login(String login) {
-            this.login = login;
+        public Builder password(String val) {
+            password = val;
             return this;
         }
 
-
-        public Builder password(String password) {
-            this.password = password;
+        public Builder datePasswordExpire(LocalDateTime val) {
+            datePasswordExpire = val;
             return this;
         }
 
-        public Builder datePasswordExpire(LocalDateTime datePasswordExpire) {
-            this.datePasswordExpire = datePasswordExpire;
+        public Builder statutActif(Boolean val) {
+            statutActif = val;
             return this;
         }
 
-        public Builder statutActif(Boolean statutActif) {
-            this.statutActif = statutActif;
+        public Builder role(Role val) {
+            role = val;
             return this;
         }
-
-        public Builder role(Role role) {
-            this.role = role;
-            return this;
-        }
-
 
         public Builder isFisrtConnection(boolean val) {
             isFisrtConnection = val;
             return this;
         }
 
+        public Builder refMarchand(String val) {
+            refMarchand = val;
+            return this;
+        }
 
         public Utilisateur build() {
             return new Utilisateur(this);

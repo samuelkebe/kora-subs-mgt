@@ -52,18 +52,11 @@ public class SecurityConfig {
 									"/gimpay/**"
 							).permitAll()
 							// tes propres endpoints
-							.requestMatchers(HttpMethod.POST, "/banking/api/v1/abonnements").permitAll()
-							.requestMatchers(HttpMethod.GET, "/banking/api/v1/clients/**").permitAll()
-							.requestMatchers(HttpMethod.POST, "/banking/api/v1/fcm/token").permitAll()
-							.requestMatchers(HttpMethod.POST, "/banking/api/v1/clients/**").permitAll()
+
 							.requestMatchers("/api/v1/auth/**").permitAll()
+							.requestMatchers("/api/v1/marchands/**").permitAll()
 							.requestMatchers("/content/starter.xhtml").permitAll()
 							.requestMatchers("/health/**").permitAll()
-							.requestMatchers("/bdt/api/v1/**").permitAll()
-							.requestMatchers(HttpMethod.GET, "/banking/api/v1/simulation-gain-net").permitAll()
-							.requestMatchers(HttpMethod.GET, "/banking/api/v1/pays").permitAll()
-							.requestMatchers(HttpMethod.GET, "/banking/api/v1/agences").permitAll()
-							.requestMatchers(HttpMethod.GET, "/banking/api/v1/atms").permitAll()
 							.requestMatchers(HttpMethod.GET, "/error").permitAll()
 							// tout le reste doit être authentifié
 							.anyRequest().authenticated()

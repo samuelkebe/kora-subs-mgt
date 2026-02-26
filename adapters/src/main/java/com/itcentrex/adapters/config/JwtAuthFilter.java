@@ -33,10 +33,10 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             String authHeader = request.getHeader("Authorization");
             String token = null;
             String username = null;
-//            log.info("---------------------");
-//            log.info("AUTH HEADER {} ", authHeader);
-//            log.info("URL {} ", request.getRequestURL());
-//            log.info("---------------------");
+            log.info("---------------------");
+            log.info("AUTH HEADER {} ", authHeader);
+            log.info("URL {} ", request.getRequestURL());
+            log.info("---------------------");
 
 
             // Verifier que l'entete n'est pas null et contient <<Bearer >>

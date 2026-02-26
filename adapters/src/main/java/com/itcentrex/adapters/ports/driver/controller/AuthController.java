@@ -33,19 +33,13 @@ public class AuthController {
     }
 
     @PostMapping("/users/login")
-    public ResponseEntity<?> login(@RequestBody @Valid AuthRequest loginRequest,
-                                   @RequestHeader(value = "X-Terminal-Id", required = false) String terminalId,
-                                   @RequestHeader(value = "X-Terminal-Model", required = false) String terminalModel,
-                                   @RequestHeader(value = "X-Terminal-Marque", required = false) String terminalMarque,
-                                   HttpServletRequest request
-    ) throws AccessDeniedException {
+    public ResponseEntity<?> login(@RequestBody @Valid AuthRequest loginRequest, @RequestHeader(value = "X-Terminal-Id", required = false) String terminalId, @RequestHeader(value = "X-Terminal-Model", required = false) String terminalModel, @RequestHeader(value = "X-Terminal-Marque", required = false) String terminalMarque, HttpServletRequest request) throws AccessDeniedException {
         LoginResponse loginResponse = authService.login(loginRequest.getLogin(), loginRequest.getPassword(), terminalId, terminalModel, terminalMarque, AppUtils.getIpAddress(request));
         return new ResponseEntity<>(loginResponse, HttpStatus.OK);
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<?> refreshToken(@RequestBody @Valid RefreshTokenRequest refreshTokenRequest) throws AccessDeniedException {
-        LoginResponse loginResponse = authService.refreshToken(refreshTokenRequest.getRefreshToken());
+    public ResponseEntity<?> refreshToken(@RequestBody @Valid RefreshTokenRequest refreshTokenRequest) throws AccessDeniedException {LoginResponse loginResponse = authService.refreshToken(refreshTokenRequest.getRefreshToken());
         return new ResponseEntity<>(loginResponse, HttpStatus.OK);
     }
 
@@ -61,4 +55,8 @@ public class AuthController {
         return new ResponseEntity<>(null, HttpStatus.OK);
     }
 
+    @GetMapping("/users/userconnected")
+    public ResponseEntity<?> getUserConnected() {
+        return new ResponseEntity<>(authService.getUserConnected(), HttpStatus.OK);
+    }
 }

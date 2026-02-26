@@ -1,7 +1,9 @@
 package com.itcentrex.adapters.ports.driving.recipients;
 
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.itcentrex.domain.models.paySky.Bank;
 import com.itcentrex.domain.models.paySky.CategoryCode;
 import com.itcentrex.domain.models.paySky.Coutries;
@@ -28,7 +30,9 @@ import java.util.UUID;
 @Component
 public class PaySkyRecipientImpl implements PaySkyRecipient {
 	private final RestTemplate restTemplate = new RestTemplate();
-	private final ObjectMapper objectMapper = new ObjectMapper();
+	private final ObjectMapper objectMapper = new ObjectMapper()
+			.registerModule(new JavaTimeModule())
+			.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
 	@Value("${paysky.url}")
 	private String paySkyUrl;
@@ -66,7 +70,7 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 			throw e;
 		} catch (Exception e) {
 			e.printStackTrace();
-			throw new RuntimeException("Une erreur s'est produite lors de l'autehentifcation.");
+			throw new RuntimeException("Une erreur s'est produite lors de l'authentifcation.");
 		}
 	}
 
@@ -271,7 +275,7 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 					new ParameterizedTypeReference<Map<String, Object>>() {
 					}
 			);
-
+			System.out.println("BODY::::" +response.getBody());
 			assert response.getBody() != null;
 			return objectMapper.convertValue(response.getBody(), PayByQrResponse.class);
 		} catch (HttpServerErrorException | HttpClientErrorException e) {
