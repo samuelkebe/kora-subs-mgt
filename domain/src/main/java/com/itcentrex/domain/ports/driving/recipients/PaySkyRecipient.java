@@ -1,4 +1,4 @@
-package com.itcentrex.domain.ports.driving.paySky;
+package com.itcentrex.domain.ports.driving.recipients;
 
 import com.itcentrex.domain.models.paySky.Bank;
 import com.itcentrex.domain.models.paySky.CategoryCode;

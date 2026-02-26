@@ -8,7 +8,7 @@ import com.itcentrex.domain.models.paySky.Bank;
 import com.itcentrex.domain.models.paySky.CategoryCode;
 import com.itcentrex.domain.models.paySky.Coutries;
 
-import com.itcentrex.domain.ports.driving.paySky.PaySkyRecipient;
+import com.itcentrex.domain.ports.driving.recipients.PaySkyRecipient;
 import com.itcentrex.domain.requests.*;
 import com.itcentrex.domain.responses.*;
 import lombok.extern.slf4j.Slf4j;

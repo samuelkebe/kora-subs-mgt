@@ -24,15 +24,12 @@ public class UtilisateurEntity {
     private LocalDateTime dateDernConnexion;
     private LocalDateTime dateDernModification;
     private String login;
-    private String nom;
-    private String prenom;
     private String password;
     private LocalDateTime datePasswordExpire;
     @Setter
     private Boolean statutActif;
     @Enumerated(EnumType.STRING)
     private Role role;
-    @Column(unique = true)
     private boolean isFisrtConnection;
     @Column(unique = true, length = 25)
     private String refMarchand;
@@ -53,6 +50,7 @@ public class UtilisateurEntity {
                 .statutActif(utilisateur.getStatutActif())
                 .role(utilisateur.getRole())
                 .isFisrtConnection(utilisateur.isFisrtConnection())
+                .refMarchand(utilisateur.getRefMarchand())
                 .build();
     }
 
@@ -69,6 +67,7 @@ public class UtilisateurEntity {
                 .statutActif(statutActif)
                 .role(role)
                 .isFisrtConnection(isFisrtConnection)
+                .refMarchand(refMarchand)
                 .build();
     }
 

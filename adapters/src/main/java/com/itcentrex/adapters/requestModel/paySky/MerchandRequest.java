@@ -1,5 +1,6 @@
 package com.itcentrex.adapters.requestModel.paySky;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.itcentrex.domain.requests.MerchantRequest;
 import lombok.*;
 

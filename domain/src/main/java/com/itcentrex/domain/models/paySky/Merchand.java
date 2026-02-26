@@ -27,7 +27,6 @@ public class Merchand {
 	private String merchantId;
 	private String terminalId;
 	private String decryptedMerchantSecureKey;
-	private Utilisateur utilisateur;
 
 	private Merchand(Builder builder) {
 		setId(builder.id);
@@ -52,7 +51,6 @@ public class Merchand {
 		setMerchantId(builder.merchantId);
 		setTerminalId(builder.terminalId);
 		setDecryptedMerchantSecureKey(builder.decryptedMerchantSecureKey);
-		setUtilisateur(builder.utilisateur);
 	}
 
 	public String getRefMerchant() {
@@ -231,14 +229,6 @@ public class Merchand {
 
 	public void setDecryptedMerchantSecureKey(String decryptedMerchantSecureKey) {
 		this.decryptedMerchantSecureKey = decryptedMerchantSecureKey;
-	}
-
-	public Utilisateur getUtilisateur() {
-		return utilisateur;
-	}
-
-	public void setUtilisateur(Utilisateur utilisateur) {
-		this.utilisateur = utilisateur;
 	}
 
 	public static final class Builder {

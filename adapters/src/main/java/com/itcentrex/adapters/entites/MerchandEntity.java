@@ -36,8 +36,6 @@ public class MerchandEntity {
 	private String merchandId;
 	private String terminalId;
 	private String DecryptedMerchantSecureKey;
-	@ManyToOne
-	private UtilisateurEntity utilisateur;
 	public static MerchandEntity toEntity(Merchand merchand) {
 		return MerchandEntity.builder()
 				.id(merchand.getId())
@@ -54,7 +52,6 @@ public class MerchandEntity {
 				.merchandId(merchand.getMerchantId())
 				.terminalId(merchand.getTerminalId())
 				.DecryptedMerchantSecureKey(merchand.getDecryptedMerchantSecureKey())
-				.utilisateur(merchand.getUtilisateur() == null ? null : UtilisateurEntity.toEntity(merchand.getUtilisateur()))
 				.build();
 	}
 
@@ -74,7 +71,6 @@ public class MerchandEntity {
 				.merchantId(merchandId)
 				.terminalId(terminalId)
 				.decryptedMerchantSecureKey(DecryptedMerchantSecureKey)
-				.utilisateur(utilisateur.toDomain())
 				.build();
 	}
 }

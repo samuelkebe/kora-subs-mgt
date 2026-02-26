@@ -3,7 +3,7 @@ package com.itcentrex.domain.services;
 
 import com.itcentrex.domain.ddd.DomaineService;
 import com.itcentrex.domain.ports.driver.PaymentPortDriver;
-import com.itcentrex.domain.ports.driving.paySky.PaySkyRecipient;
+import com.itcentrex.domain.ports.driving.recipients.PaySkyRecipient;
 import com.itcentrex.domain.requests.PayByCarteRequest;
 import com.itcentrex.domain.requests.PayByQrRequest;
 import com.itcentrex.domain.requests.RefundTransactionsRequest;

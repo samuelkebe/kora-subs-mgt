@@ -10,12 +10,13 @@ import com.itcentrex.domain.models.paySky.Merchand;
 import com.itcentrex.domain.ports.driver.MerchandPortDriver;
 import com.itcentrex.domain.ports.driver.UtilisateurPortDriving;
 import com.itcentrex.domain.ports.driving.MerchandPortDriving;
-import com.itcentrex.domain.ports.driving.paySky.PaySkyRecipient;
+import com.itcentrex.domain.ports.driving.recipients.PaySkyRecipient;
 import com.itcentrex.domain.requests.MerchantRequest;
 import com.itcentrex.domain.responses.MerchantSuccessResponse;
 import com.itcentrex.domain.utils.AppUtils;
 
 import java.util.List;
+import java.util.UUID;
 
 @DomaineService
 public class MerchandService implements MerchandPortDriver {
@@ -112,12 +113,11 @@ public class MerchandService implements MerchandPortDriver {
     public String enrolerMarchand(MerchantRequest merchantRequest) {
         System.out.println("enrolerMarchand MerchantRequest  :::: " + merchantRequest);
         validateMerchant(merchantRequest);
-
         merchantRequest.setEnableTermsAndConditions(true);
         merchantRequest.setQRLink(true);
         merchantRequest.setGimEnabled(true);
         merchantRequest.setMerchantUserCanRefund(true);
-
+        merchantRequest.setAcquirerMerchantId(UUID.randomUUID().toString());
         MerchantSuccessResponse merchandResponse = paySkyRecipient.createMerchandRequest(merchantRequest);
         System.out.println("MerchantSuccessResponse ::::::::::: " + merchandResponse.toString());
         chekMerchantResponse(merchandResponse);
