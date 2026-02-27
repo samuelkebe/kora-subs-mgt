@@ -9,7 +9,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 public class MerchantResponse {
-  private  String refMerchant;
+  private   String refMerchant;
     private String bankMerchantAdminUserName;
     private String merchantName;
     private String fullName;

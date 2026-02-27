@@ -15,5 +15,7 @@ public class LoginResponse {
     private int expiresIn;
     @JsonProperty("isFisrtConnection")
     private boolean isFisrtConnection;
+    private String refMerchent;
+
 
 }

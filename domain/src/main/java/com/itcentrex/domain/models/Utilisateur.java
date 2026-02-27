@@ -20,7 +20,7 @@ public class Utilisateur implements Serializable {
 	private Boolean statutActif;
 	private Role role;
     private boolean isFisrtConnection;
-    private String refMarchand;
+    private String refMerchent;
 
 	public Utilisateur() {
 	}
@@ -37,7 +37,7 @@ public class Utilisateur implements Serializable {
         setStatutActif(builder.statutActif);
         setRole(builder.role);
         setFisrtConnection(builder.isFisrtConnection);
-        setRefMarchand(builder.refMarchand);
+        setrefMerchent(builder.refMerchent);
     }
 
 
@@ -134,12 +134,12 @@ public class Utilisateur implements Serializable {
 		this.role = role;
 	}
 
-    public String getRefMarchand() {
-        return refMarchand;
+    public String getrefMerchent() {
+        return refMerchent;
     }
 
-    public void setRefMarchand(String refMarchand) {
-        this.refMarchand = refMarchand;
+    public void setrefMerchent(String refMerchent) {
+        this.refMerchent = refMerchent;
     }
 
     @Override
@@ -171,7 +171,7 @@ public class Utilisateur implements Serializable {
         private Boolean statutActif;
         private Role role;
         private boolean isFisrtConnection;
-        private String refMarchand;
+        private String refMerchent;
 
         public Builder() {
         }
@@ -231,8 +231,8 @@ public class Utilisateur implements Serializable {
             return this;
         }
 
-        public Builder refMarchand(String val) {
-            refMarchand = val;
+        public Builder refMerchent(String val) {
+            refMerchent = val;
             return this;
         }
 

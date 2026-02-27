@@ -65,7 +65,7 @@ public class AuthService {
                 .role(signUpRequest.getRole())
                 .isFisrtConnection(true)
                 .createdAt(LocalDateTime.now())
-                .refMarchand(signUpRequest.getRefMarchand())
+                .refMerchent(signUpRequest.getRefMerchent())
                 .build();
        return userRepo.save(newUser);
     }
@@ -91,6 +91,7 @@ public class AuthService {
                     .refreshToken(refreshToken)
                     .expiresIn(JwtHelper.getAccesTokenMinutes())
                     .isFisrtConnection(user.get().isFisrtConnection())
+                    .refMerchent(user.get().getRefMerchent())
                     .build();
 
             user.get().setDateDernConnexion(LocalDateTime.now());
@@ -181,6 +182,7 @@ public class AuthService {
                     .accessToken(accessToken)
                     .expiresIn(JwtHelper.getAccesTokenMinutes())
                     .isFisrtConnection(user.get().isFisrtConnection())
+                    .refMerchent(user.get().getRefMerchent())
                     .build();
         } catch (Exception e) {
             e.printStackTrace();
@@ -204,7 +206,7 @@ public class AuthService {
         Optional<UtilisateurEntity> utilisateur = userRepo.findByLogin(appUser.getUsername());
         System.out.println("Utilisateur trouvé: " + utilisateur);
         if (utilisateur.isEmpty()) throw new AccessDeniedException("Aucun utilisateur trouvé avec ce login");
-        MerchandEntity merchandEntity = merchantEntityRepo.findByRefMerchant(utilisateur.get().getRefMarchand()).orElseThrow(() -> new AccessDeniedException("Aucun marchand trouvé pour cet utilisateur"));
+        MerchandEntity merchandEntity = merchantEntityRepo.findByRefMerchant(utilisateur.get().getRefMerchent()).orElseThrow(() -> new AccessDeniedException("Aucun marchand trouvé pour cet utilisateur"));
 
         return  MerchantResponse.toResponse(merchandEntity);
     }

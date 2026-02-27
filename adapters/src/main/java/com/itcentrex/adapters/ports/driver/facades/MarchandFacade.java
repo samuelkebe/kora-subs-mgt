@@ -16,7 +16,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Component
 @Slf4j
@@ -37,7 +39,7 @@ public class MarchandFacade {
 			SignUpRequest signUpRequest = new SignUpRequest();
 			signUpRequest.setLogin(merchantRequest.getEmail());
 			signUpRequest.setPassword(password);
-			signUpRequest.setRefMarchand(enrolerMarchand);
+			signUpRequest.setRefMerchent(enrolerMarchand);
 			authService.singup(signUpRequest);
 
             envoyerAccesMarchand(merchantRequest, password);
@@ -48,14 +50,10 @@ public class MarchandFacade {
     private void envoyerAccesMarchand(MerchantRequest merchantRequest, String password) {
         try {
             MailRequest mailRequest = new MailRequest();
+            Map<String, String> messageParams = new HashMap<>();
             mailRequest.setRecipients(new String[]{merchantRequest.getEmail()});
             mailRequest.setObject("ACCESS GIMPAY PRO");
-            String content ="Votre enrôlement à été éffectué avec succès.\n" +
-                    " Vos accès de connexion : \n" +
-                    "Login : " + merchantRequest.getEmail() +"\n" +
-                    "Mot de passe : " + password;
-
-            mailRequest.setContent(content);
+            mailRequest.setContent(notifyFacade.formatMail("enrolement-marchand.html", messageParams));
             notifyFacade.envoyerMail(mailRequest);
         } catch (Exception e) {
            log.error(e.getMessage(),e);

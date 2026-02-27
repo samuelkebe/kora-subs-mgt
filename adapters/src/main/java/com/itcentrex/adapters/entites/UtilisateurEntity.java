@@ -32,7 +32,7 @@ public class UtilisateurEntity {
     private Role role;
     private boolean isFisrtConnection;
     @Column(unique = true, length = 25)
-    private String refMarchand;
+    private String refMerchent;
 
     public UtilisateurEntity() {
     }
@@ -50,7 +50,7 @@ public class UtilisateurEntity {
                 .statutActif(utilisateur.getStatutActif())
                 .role(utilisateur.getRole())
                 .isFisrtConnection(utilisateur.isFisrtConnection())
-                .refMarchand(utilisateur.getRefMarchand())
+                .refMerchent(utilisateur.getrefMerchent())
                 .build();
     }
 
@@ -67,7 +67,7 @@ public class UtilisateurEntity {
                 .statutActif(statutActif)
                 .role(role)
                 .isFisrtConnection(isFisrtConnection)
-                .refMarchand(refMarchand)
+                .refMerchent(refMerchent)
                 .build();
     }
 
