@@ -47,6 +47,7 @@ public class MarchandFacade {
 			authService.singup(signUpRequest);
 
             envoyerAccesMarchand(merchantRequest, password);
+
         }
 
 	}
