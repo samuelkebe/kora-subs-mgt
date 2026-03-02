@@ -1,10 +1,13 @@
 package com.itcentrex.adapters.ports.driving.impl;
 
+import com.itcentrex.adapters.config.JwtAuthFilter;
 import com.itcentrex.domain.apiRequest.MailRequest;
 
 import com.itcentrex.domain.ports.driving.recipients.NotifyRecipient;
 import lombok.extern.slf4j.Slf4j;
 import org.primefaces.util.IOUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -27,6 +30,8 @@ public class NotifyRecipientImpl implements NotifyRecipient {
 
     @Value("${GIM_NOTIFY_URL}")
     private String GIM_NOTIFY_URL;
+
+    private static final Logger log = LoggerFactory.getLogger(JwtAuthFilter.class);
 
     @Autowired
     private ResourceLoader resourceLoader;
@@ -90,11 +95,10 @@ public class NotifyRecipientImpl implements NotifyRecipient {
             return fileContent;
         } catch (Exception e) {
             // Journalisation de l'erreur
-
+            log.error("Erreur lors du formatage du mail : {}", e.getMessage(), e);
 
             // Relance de l'exception
-            log.error("Une erreur est survenue au niveau du serveur", e);
-            return null;
+            throw new RuntimeException("Une erreur est survenue au niveau du serveur", e);
         }
 
     }

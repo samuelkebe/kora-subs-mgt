@@ -56,7 +56,6 @@ public class AuthService {
         if (user.isPresent())
             throw new EntityExistsException("Un utilisateur existe déjà avec ce login " + signUpRequest.getLogin());
         String hashedPassword = passwordEncoder.encode(signUpRequest.getPassword());
-
         UtilisateurEntity newUser = UtilisateurEntity.builder()
 //                .nom(signUpRequest.getNom().toUpperCase())
 //                .prenom(signUpRequest.getPrenom().toUpperCase())

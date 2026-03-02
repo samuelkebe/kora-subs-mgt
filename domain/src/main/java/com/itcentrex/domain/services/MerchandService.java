@@ -122,6 +122,7 @@ public class MerchandService implements MerchandPortDriver {
         System.out.println("MerchantSuccessResponse ::::::::::: " + merchandResponse.toString());
         chekMerchantResponse(merchandResponse);
         Merchand merchandToSave = buildMarchandToSave(merchantRequest, merchandResponse);
+
         Merchand merchandSaved = merchandPortDriving.saveMerchand(merchandToSave);
         return merchandSaved.getRefMerchant();
     }
