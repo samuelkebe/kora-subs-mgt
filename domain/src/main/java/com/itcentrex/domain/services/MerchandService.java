@@ -147,7 +147,7 @@ public class MerchandService implements MerchandPortDriver {
 
     @Override
     public void enrolerMarchand(MerchantRequest merchantRequest) {
-	    try {
+//	    try {
 		    System.out.println("enrolerMarchand MerchantRequest  :::: " + merchantRequest);
 		    validateMerchant(merchantRequest);
 		    merchantRequest.setEnableTermsAndConditions(true);
@@ -162,13 +162,22 @@ public class MerchandService implements MerchandPortDriver {
                 throw new EntityAlreadyExistsException("Un marchand existe déjà avec cet email");
 
             // On appelle PaySky pour save le marchand
-            MerchantSuccessResponse merchandResponse = paySkyRecipient.createMerchandRequest(merchantRequest);
+        MerchantSuccessResponse merchandResponse = null;
+        try {
+            merchandResponse = paySkyRecipient.createMerchandRequest(merchantRequest);
+        } catch (Exception e) {
+            e.printStackTrace();
 
-            if (merchandResponse.getMerchantId() == null || merchandResponse.getTerminalId() == null)
+        }
+
+        assert merchandResponse != null;
+        System.out.println("Marchand response :: " + merchandResponse);
+        if (merchandResponse.getMerchantId() == null)
                 throw new BadRequestException("Marchand non crée");
 
             // On construit le marchand et on l'enregistre
-		    Merchand merchandSaved = merchandPortDriving.saveMerchand(
+
+        Merchand merchandSaved = merchandPortDriving.saveMerchand(
                     buildMarchandToSave(merchantRequest, merchandResponse)
             );
 
@@ -186,10 +195,10 @@ public class MerchandService implements MerchandPortDriver {
 
             // On lui envoie ses accès
             envoyerAccesMarchand(userSave.getLogin(), password);
-	    } catch (Exception e) {
-            e.printStackTrace();
-		    throw new RuntimeException("Une erreur est survenue");
-	    }
+//	    } catch (Exception e) {
+//            e.printStackTrace();
+//		    throw new RuntimeException("Une erreur est survenue");
+//	    }
     }
 
     @Override

@@ -35,47 +35,47 @@ public class MarchandFacade {
 
 	public void enrolerMarchand(MerchantRequest merchantRequest) {
 		 merchandPortDriver.enrolerMarchand(merchantRequest);
-		 String password = RandomPasswordGenerator.generateDefault(8);
-//			SignUpRequest signUpRequest = new SignUpRequest();
-//			signUpRequest.setLogin(merchantRequest.getEmail());
-//			signUpRequest.setPassword(password);
-//			signUpRequest.setRefMerchent(enrolerMarchand);
-//			authService.singup(signUpRequest);
-		envoyerAccesMarchand(merchantRequest, password);
+//		 String password = RandomPasswordGenerator.generateDefault(8);
+////			SignUpRequest signUpRequest = new SignUpRequest();
+////			signUpRequest.setLogin(merchantRequest.getEmail());
+////			signUpRequest.setPassword(password);
+////			signUpRequest.setRefMerchent(enrolerMarchand);
+////			authService.singup(signUpRequest);
+//		envoyerAccesMarchand(merchantRequest, password);
 
 
 	}
 
-    private void envoyerAccesMarchand(MerchantRequest merchantRequest, String password) {
-        try {
-            MailRequest mailRequest = new MailRequest();
-
-            Map<String, String> messageParams = new HashMap<>();
-            messageParams.put("{{LOGIN}}", merchantRequest.getEmail());
-            messageParams.put("{{PASSWORD}}", password);
-            mailRequest.setRecipients(new String[]{merchantRequest.getEmail()});
-            mailRequest.setObject("Bienvenue sur votre espace marchand.");
-//            String content = "Bonjour,\n\n" +
-//                    "Votre compte marchand a été créé avec succès. Voici vos informations de connexion :\n\n" +
-//                    "Login : " + merchantRequest.getEmail() + "\n" +
-//                    "Mot de passe : {{PASSWORD}}\n\n" + password +
-//                    "Veuillez vous connecter à votre espace marchand pour gérer vos transactions et votre profil.\n\n" +
-//                    "Cordialement,\n" +
-//                    "L'équipe de support";
-            String content = notifyFacade.formatMail("enrolement-marchand.html", messageParams);
-            mailRequest.setContent(content);
-            if (content == null || content.isBlank()) {
-                throw new RuntimeException("Le contenu du mail est vide ou le template est introuvable");
-            }
-
-            mailRequest.setContent(content);
-            notifyFacade.envoyerMail(mailRequest);
-        } catch (Exception e) {
-            e.printStackTrace();
-           log.error(e.getMessage(),e);
-            throw new RuntimeException("Une erreur est survenue");
-        }
-    }
+//    private void envoyerAccesMarchand(MerchantRequest merchantRequest, String password) {
+//        try {
+//            MailRequest mailRequest = new MailRequest();
+//
+//            Map<String, String> messageParams = new HashMap<>();
+//            messageParams.put("{{LOGIN}}", merchantRequest.getEmail());
+//            messageParams.put("{{PASSWORD}}", password);
+//            mailRequest.setRecipients(new String[]{merchantRequest.getEmail()});
+//            mailRequest.setObject("Bienvenue sur votre espace marchand.");
+////            String content = "Bonjour,\n\n" +
+////                    "Votre compte marchand a été créé avec succès. Voici vos informations de connexion :\n\n" +
+////                    "Login : " + merchantRequest.getEmail() + "\n" +
+////                    "Mot de passe : {{PASSWORD}}\n\n" + password +
+////                    "Veuillez vous connecter à votre espace marchand pour gérer vos transactions et votre profil.\n\n" +
+////                    "Cordialement,\n" +
+////                    "L'équipe de support";
+//            String content = notifyFacade.formatMail("enrolement-marchand.html", messageParams);
+//            mailRequest.setContent(content);
+//            if (content == null || content.isBlank()) {
+//                throw new RuntimeException("Le contenu du mail est vide ou le template est introuvable");
+//            }
+//
+//            mailRequest.setContent(content);
+//            notifyFacade.envoyerMail(mailRequest);
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//           log.error(e.getMessage(),e);
+//            throw new RuntimeException("Une erreur est survenue");
+//        }
+//    }
 
     public List<Bank> getBanks(){
 		return merchandPortDriver.getBanks();
