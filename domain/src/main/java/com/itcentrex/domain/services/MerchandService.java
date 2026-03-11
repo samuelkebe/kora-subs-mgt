@@ -187,6 +187,7 @@ public class MerchandService implements MerchandPortDriver {
 						.login(merchandSaved.getEmail())
 						.password(password)
 						.refMerchent(merchandSaved.getRefMerchant())
+						.isFisrtConnection(true)
 						.build()
 		);
 
