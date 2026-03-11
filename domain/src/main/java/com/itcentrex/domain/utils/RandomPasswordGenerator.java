@@ -1,4 +1,4 @@
-package com.itcentrex.adapters.utils;
+package com.itcentrex.domain.utils;
 
 import java.security.SecureRandom;
 import java.util.ArrayList;

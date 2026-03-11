@@ -6,4 +6,6 @@ import com.itcentrex.domain.models.paySky.Merchand;
 public interface MerchandPortDriving {
 
 	Merchand saveMerchand(Merchand merchand);
+
+	Merchand findByEmail(String email);
 }

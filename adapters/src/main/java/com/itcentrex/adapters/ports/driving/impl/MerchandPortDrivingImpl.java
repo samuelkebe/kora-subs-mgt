@@ -16,6 +16,11 @@ public class MerchandPortDrivingImpl implements MerchandPortDriving {
 
 	@Override
 	public Merchand saveMerchand(Merchand merchand) {
-		return 	merchantEntityRepo.save(MerchandEntity.toEntity(merchand)).toDomain();
+		return merchantEntityRepo.save(MerchandEntity.toEntity(merchand)).toDomain();
+	}
+
+	@Override
+	public Merchand findByEmail(String email) {
+		return merchantEntityRepo.findByEmail(email).map(MerchandEntity::toDomain).orElse(null);
 	}
 }

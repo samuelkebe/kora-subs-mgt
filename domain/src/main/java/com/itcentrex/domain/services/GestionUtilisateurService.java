@@ -1,8 +1,5 @@
 package com.itcentrex.domain.services;
 
-
-
-
 import com.itcentrex.domain.ddd.DomaineService;
 import com.itcentrex.domain.models.Utilisateur;
 import com.itcentrex.domain.ports.driver.UtilisateurPortDriving;
@@ -28,7 +25,6 @@ public class GestionUtilisateurService implements GererUtilisateurPortDriver {
     public List<Utilisateur> getUtilisateurs() {
         return null;
     }
-
 
 
     @Override
