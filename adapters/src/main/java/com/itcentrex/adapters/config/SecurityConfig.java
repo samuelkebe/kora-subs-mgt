@@ -54,6 +54,7 @@ public class SecurityConfig {
 							// tes propres endpoints
 
 							.requestMatchers("/api/v1/auth/**").permitAll()
+							.requestMatchers("/api/v1/**").permitAll()
 							.requestMatchers("/api/v1/marchands/**").permitAll()
 							.requestMatchers("/content/starter.xhtml").permitAll()
 							.requestMatchers("/health/**").permitAll()
