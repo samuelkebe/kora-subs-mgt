@@ -1,6 +1,7 @@
 package com.itcentrex.adapters.ports.driver.apiException;
 
 
+import com.itcentrex.adapters.utils.RegexMatching;
 import com.itcentrex.domain.exceptions.*;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
@@ -205,7 +206,24 @@ public class ExceptionApi {
 		log.error(error.getMessage());
 		return new ResponseEntity<>(apiErrorResponse, HttpStatusCode.valueOf(httpStatusCode));
 	}
+	@ExceptionHandler(ResourceAccessException.class)
+	public ResponseEntity<?> handleResourceAccessException(ResourceAccessException exception) {
+		System.out.println("ResourceAccessException exxxxxx");
+		String serviceName = extractServiceName(exception);
+		if (RegexMatching.isValidUrl(serviceName)) {
+			serviceName = "";
+		}
+		String message = String.format("SERVICE_UNAVAILABLE: The typeOperation '%s' is currently unavailable.", serviceName);
+		Map<String, String> errors = new HashMap<>();
+		errors.put("message", message);
+		ApiErrorResponse apiErrorResponse = new ApiErrorResponse();
+		apiErrorResponse.setStatus("error");
+		apiErrorResponse.setMessage(message);
+		apiErrorResponse.setCode(HttpStatus.INTERNAL_SERVER_ERROR.value());
+		apiErrorResponse.setErrors(errors);
+		log.error(exception.getMessage());
 
+		return new ResponseEntity<>(apiErrorResponse, HttpStatus.INTERNAL_SERVER_ERROR);	}
 	private String getClientErrorMessage(HttpClientErrorException error) {
 		Map responseBodyAs = error.getResponseBodyAs(Map.class);
 		System.out.println("**************************" + responseBodyAs + "**************************");
@@ -285,20 +303,7 @@ public class ExceptionApi {
 		return new ResponseEntity<>(apiErrorResponse, HttpStatus.BAD_REQUEST);
 	}
 
-	@ExceptionHandler(ResourceAccessException.class)
-	public ResponseEntity<?> handleResourceAccessException(ResourceAccessException ex) {
-		String serviceName = extractServiceName(ex);
-		Map<String, String> errors = new HashMap<>();
-		String message = String.format("SERVICE_UNAVAILABLE: The service '%s' is currently unavailable.", serviceName);
-		errors.put("message", message);
-		ApiErrorResponse apiErrorResponse = new ApiErrorResponse();
-		apiErrorResponse.setStatus("error");
-		apiErrorResponse.setMessage(message);
-		apiErrorResponse.setCode(HttpStatus.SERVICE_UNAVAILABLE.value());
-		apiErrorResponse.setErrors(errors);
-		log.error(ex.getMessage());
-		return new ResponseEntity<>(apiErrorResponse, HttpStatus.SERVICE_UNAVAILABLE);
-	}
+
 
 	private String extractServiceName(ResourceAccessException ex) {
 		// Analyse l'URL à partir du message d'erreur

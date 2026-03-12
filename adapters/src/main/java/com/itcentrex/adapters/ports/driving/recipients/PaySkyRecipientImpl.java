@@ -18,6 +18,7 @@ import org.springframework.http.*;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -63,10 +64,11 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 					}
 			);
 
-			assert response.getBody() != null;
-			return objectMapper.convertValue(response.getBody(), AuthResponse.class);
+            return objectMapper.convertValue(response.getBody(), AuthResponse.class);
 		} catch (HttpServerErrorException | HttpClientErrorException e) {
 			log.error("Erreur client :Code : {}, Message : {}", e.getStatusCode(), e.getMessage());
+			throw e;
+		}  catch (ResourceAccessException e) {
 			throw e;
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -100,10 +102,11 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 					}
 			);
 
-			assert response.getBody() != null;
-			return objectMapper.convertValue(response.getBody(), MerchantSuccessResponse.class);
+            return objectMapper.convertValue(response.getBody(), MerchantSuccessResponse.class);
 		} catch (HttpServerErrorException | HttpClientErrorException e) {
 			log.error("Erreur client :Code : {}, Message : {}", e.getStatusCode(), e.getMessage());
+			throw e;
+		} catch (ResourceAccessException e) {
 			throw e;
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -138,6 +141,8 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 			return body.stream().map(map -> objectMapper.convertValue(map, Coutries.class)).toList();
 		} catch (HttpClientErrorException | HttpServerErrorException e) {
 			e.printStackTrace();
+			throw e;
+		} catch (ResourceAccessException e) {
 			throw e;
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -175,6 +180,8 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 		} catch (HttpClientErrorException | HttpServerErrorException e) {
 			e.printStackTrace();
 			throw e;
+		} catch (ResourceAccessException e) {
+			throw e;
 		} catch (Exception e) {
 			e.printStackTrace();
 			throw new RuntimeException("Erreur lors de la collecte des catégories de codes.");
@@ -209,6 +216,8 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 			return body.stream().map(map -> objectMapper.convertValue(map, Bank.class)).toList();
 		} catch (HttpClientErrorException | HttpServerErrorException e) {
 			e.printStackTrace();
+			throw e;
+		} catch (ResourceAccessException e) {
 			throw e;
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -247,6 +256,8 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 		} catch (HttpServerErrorException | HttpClientErrorException e) {
 			log.error("Erreur client :Code : {}, Message : {}", e.getStatusCode(), e.getMessage());
 			throw e;
+		} catch (ResourceAccessException e) {
+			throw e;
 		} catch (Exception e) {
 			e.printStackTrace();
 			throw new RuntimeException("Une erreur s'est produite lors du paiement par carte. ");
@@ -280,6 +291,8 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 			return objectMapper.convertValue(response.getBody(), PayByQrResponse.class);
 		} catch (HttpServerErrorException | HttpClientErrorException e) {
 			log.error("Erreur client :Code : {}, Message : {}", e.getStatusCode(), e.getMessage());
+			throw e;
+		} catch (ResourceAccessException e) {
 			throw e;
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -317,6 +330,8 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 			return objectMapper.convertValue(response.getBody(), RefundTransactionResponse.class);
 		} catch (HttpServerErrorException | HttpClientErrorException e) {
 			log.error("Erreur client :Code : {}, Message : {}", e.getStatusCode(), e.getMessage());
+			throw e;
+		} catch (ResourceAccessException e) {
 			throw e;
 		} catch (Exception e) {
 			e.printStackTrace();

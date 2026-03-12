@@ -19,13 +19,8 @@ import java.util.List;
 @Component
 public class MarchandFacade {
 
-	private static final Logger log = LoggerFactory.getLogger(JwtAuthFilter.class);
 	@Autowired
 	private MerchandPortDriver merchandPortDriver;
-	@Autowired
-	private AuthService authService;
-	@Autowired
-	private NotifyFacade notifyFacade;
 
 	@Transactional
 	public void enrolerMarchand(MerchantRequest merchantRequest) {
