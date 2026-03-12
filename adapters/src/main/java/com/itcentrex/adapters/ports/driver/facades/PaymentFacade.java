@@ -5,6 +5,9 @@ import com.itcentrex.domain.ports.driver.PaymentPortDriver;
 import com.itcentrex.domain.requests.PayByCarteRequest;
 import com.itcentrex.domain.requests.PayByQrRequest;
 import com.itcentrex.domain.requests.RefundTransactionsRequest;
+import com.itcentrex.domain.responses.PayByCardResponse;
+import com.itcentrex.domain.responses.PayByQrResponse;
+import com.itcentrex.domain.responses.RefundTransactionResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -14,15 +17,15 @@ public class PaymentFacade {
 	@Autowired
 	private PaymentPortDriver paymentPortDriver;
 
-	public void payByCard(PayByCarteRequest payByCardRequest) {
-		paymentPortDriver.payByCard(payByCardRequest);
+	public PayByCardResponse payByCard(PayByCarteRequest payByCardRequest) {
+		 return paymentPortDriver.payByCard(payByCardRequest);
 	}
 
-	public void payByQr(PayByQrRequest payByQrRequest) {
-		paymentPortDriver.payByQr(payByQrRequest);
+	public PayByQrResponse payByQr(PayByQrRequest payByQrRequest) {
+		return  paymentPortDriver.payByQr(payByQrRequest);
 	}
 
-	public void refundTransaction(RefundTransactionsRequest refundTransactionRequest) {
-		paymentPortDriver.refundTransaction(refundTransactionRequest);
+	public RefundTransactionResponse refundTransaction(RefundTransactionsRequest refundTransactionRequest) {
+		return paymentPortDriver.refundTransaction(refundTransactionRequest);
 	}
 }

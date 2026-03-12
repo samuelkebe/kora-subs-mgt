@@ -4,11 +4,14 @@ package com.itcentrex.domain.ports.driver;
 import com.itcentrex.domain.requests.PayByCarteRequest;
 import com.itcentrex.domain.requests.PayByQrRequest;
 import com.itcentrex.domain.requests.RefundTransactionsRequest;
+import com.itcentrex.domain.responses.PayByCardResponse;
+import com.itcentrex.domain.responses.PayByQrResponse;
+import com.itcentrex.domain.responses.RefundTransactionResponse;
 
 public interface PaymentPortDriver {
-	void payByCard(PayByCarteRequest payByCardRequest);
+	PayByCardResponse payByCard(PayByCarteRequest payByCardRequest);
 
-	void payByQr(PayByQrRequest payByQrRequest);
+	PayByQrResponse payByQr(PayByQrRequest payByQrRequest);
 
-	void refundTransaction(RefundTransactionsRequest refundTransactionRequest);
+	RefundTransactionResponse refundTransaction(RefundTransactionsRequest refundTransactionRequest);
 }

@@ -287,8 +287,7 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 					}
 			);
 			System.out.println("BODY::::" +response.getBody());
-			assert response.getBody() != null;
-			return objectMapper.convertValue(response.getBody(), PayByQrResponse.class);
+            return objectMapper.convertValue(response.getBody(), PayByQrResponse.class);
 		} catch (HttpServerErrorException | HttpClientErrorException e) {
 			log.error("Erreur client :Code : {}, Message : {}", e.getStatusCode(), e.getMessage());
 			throw e;

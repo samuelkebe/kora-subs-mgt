@@ -24,32 +24,30 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 public class PaymentController {
 
-	private PaymentFacade paymentFacade;
+    private PaymentFacade paymentFacade;
 
-	@PostMapping("/payByCard")
-	public ResponseEntity<ResponseApi> payByCard(@RequestBody PayByCardRequest payByCardRequest) {
-		log.info("PayByCardRequest : {}", payByCardRequest);
-		PayByCarteRequest domain = PayByCardRequest.toDomain(payByCardRequest);
-		log.info("PayByCarteRequest domain : {}", domain);
-		paymentFacade.payByCard(domain);
-		return new ResponseEntity<>(new ResponseApi("Success", HttpStatus.OK.value(), null), HttpStatus.OK);
-	}
+    @PostMapping("/payByCard")
+    public ResponseEntity<ResponseApi> payByCard(@RequestBody PayByCardRequest payByCardRequest) {
+        log.info("PayByCardRequest : {}", payByCardRequest);
+        PayByCarteRequest domain = PayByCardRequest.toDomain(payByCardRequest);
+        log.info("PayByCarteRequest domain : {}", domain);
+        return new ResponseEntity<>(new ResponseApi("Success", HttpStatus.OK.value(), paymentFacade.payByCard(domain)), HttpStatus.OK);
+    }
 
-	@PostMapping("/payByQr")
-	public ResponseEntity<ResponseApi> payByQr(@RequestBody PayByQrCodeRequest payByQrRequest) {
-		log.info("payByQrRequest : {}", payByQrRequest);
-		PayByQrRequest domain = PayByQrCodeRequest.toDomain(payByQrRequest);
-		log.info("PayByQrRequest domain : {}", domain);
-		paymentFacade.payByQr(domain);
-		return new ResponseEntity<>(new ResponseApi("Success", HttpStatus.OK.value(), null), HttpStatus.OK);
-	}
+    @PostMapping("/payByQr")
+    public ResponseEntity<ResponseApi> payByQr(@RequestBody PayByQrCodeRequest payByQrRequest) {
+        log.info("payByQrRequest : {}", payByQrRequest);
+        PayByQrRequest domain = PayByQrCodeRequest.toDomain(payByQrRequest);
+        log.info("PayByQrRequest domain : {}", domain);
+        return new ResponseEntity<>(new ResponseApi("Success", HttpStatus.OK.value(), paymentFacade.payByQr(domain)), HttpStatus.OK);
+    }
 
-	@PostMapping("/refundTransaction")
-	public ResponseEntity<ResponseApi> refundTransaction(@RequestBody RefundTransactionRequest refundTransactionRequest) {
-		log.info("RefundTransactionRequest : {}", refundTransactionRequest);
-		RefundTransactionsRequest domain = RefundTransactionRequest.toDomain(refundTransactionRequest);
-		log.info("RefundTransactionsRequest domain : {}", domain);
-		paymentFacade.refundTransaction(domain);
-		return new ResponseEntity<>(new ResponseApi("Success", HttpStatus.OK.value(), null), HttpStatus.OK);
-	}
+    @PostMapping("/refundTransaction")
+    public ResponseEntity<ResponseApi> refundTransaction(@RequestBody RefundTransactionRequest refundTransactionRequest) {
+        log.info("RefundTransactionRequest : {}", refundTransactionRequest);
+        RefundTransactionsRequest domain = RefundTransactionRequest.toDomain(refundTransactionRequest);
+        log.info("RefundTransactionsRequest domain : {}", domain);
+        paymentFacade.refundTransaction(domain);
+        return new ResponseEntity<>(new ResponseApi("Success", HttpStatus.OK.value(), paymentFacade.refundTransaction(domain)), HttpStatus.OK);
+    }
 }
