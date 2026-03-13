@@ -5,6 +5,7 @@ import com.itcentrex.adapters.ports.driver.apiException.ResponseApi;
 import com.itcentrex.adapters.ports.driver.facades.OtpFacade;
 import com.itcentrex.adapters.requestModel.GenererOtpRequest;
 import com.itcentrex.adapters.requestModel.VerifierCodeOtpRequest;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +15,8 @@ import java.io.IOException;
 
 @AllArgsConstructor
 @RestController
+@Tag(name = "Gestion des OTP")
+
 @RequestMapping("/api/v1")
 public class OtpController {
 
@@ -41,7 +44,7 @@ public class OtpController {
         otpFacade.genererSMSOtp(genererOtpRequest.getNumero());
         return new ResponseEntity<>(new ResponseApi("Code OTP généré avec succès", HttpStatus.OK.value(), null), HttpStatus.OK);
     }
-    @PostMapping("/generer-otp")
+    @PostMapping("/email/generer-otp")
     public ResponseEntity<?> genererCodeOtpByEmail(@RequestBody GenererOtpRequest genererOtpRequest) throws IOException {
         otpFacade.genererCodeOtp(genererOtpRequest.getEmail());
         return new ResponseEntity<>(new ResponseApi("Code OTP généré avec succès", HttpStatus.OK.value(), null), HttpStatus.OK);
