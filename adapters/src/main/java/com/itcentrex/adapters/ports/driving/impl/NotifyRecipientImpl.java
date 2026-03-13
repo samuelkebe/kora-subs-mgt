@@ -4,6 +4,7 @@ import com.itcentrex.adapters.config.JwtAuthFilter;
 import com.itcentrex.domain.apiRequest.MailRequest;
 
 import com.itcentrex.domain.ports.driving.recipients.NotifyRecipient;
+import com.itcentrex.domain.requests.SmsRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.primefaces.util.IOUtils;
 import org.slf4j.Logger;
@@ -23,7 +24,6 @@ import java.util.Map;
 
 
 @Component
-@Slf4j
 public class NotifyRecipientImpl implements NotifyRecipient {
     private static final String JAVA_MAIL_FILE = "classpath:mail/html/";
     private final RestTemplate restTemplate = new RestTemplate();
@@ -101,6 +101,27 @@ public class NotifyRecipientImpl implements NotifyRecipient {
             throw new RuntimeException("Une erreur est survenue au niveau du serveur", e);
         }
 
+    }
+
+    @Override
+    public Boolean envoyerSms(SmsRequest smsRequest) {
+        try {
+            log.info("TRANSMISSION DE SMS");
+            String url = GIM_NOTIFY_URL + "/sms/envoyer";
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            HttpEntity<SmsRequest> httpEntity = new HttpEntity<>(smsRequest, headers);
+
+            ResponseEntity<Boolean> response = restTemplate.exchange(url, HttpMethod.POST, httpEntity, Boolean.class);
+//            if (!response.getStatusCode().is2xxSuccessful()) {
+//                throw new RuntimeException("L'envoi du sms a echoué");
+//            }
+            return response.getBody();
+        } catch (Exception e) {
+            log.error("Erreur lors de l'envoi du SMS : {}", e.getMessage());
+//            throw new RuntimeException("Une erreur est survenue au niveau du serveur");
+            return false;
+        }
     }
 
 

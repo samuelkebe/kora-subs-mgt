@@ -8,6 +8,7 @@ import com.itcentrex.domain.models.paySky.Bank;
 import com.itcentrex.domain.models.paySky.CategoryCode;
 import com.itcentrex.domain.models.paySky.Coutries;
 import com.itcentrex.domain.requests.MerchantRequest;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
@@ -21,6 +22,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 @RestController
+@Tag(name = "Gestion des marchands")
+
 @RequestMapping("/api/v1/marchands")
 public class MerchandController {
 

@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.itcentrex</groupId>
-    <artifactId>adapters</artifactId>
+    <artifactId>vPosBackend</artifactId>
     <version>1.0</version>
     <name>adapters</name>
     <description>adapters</description>

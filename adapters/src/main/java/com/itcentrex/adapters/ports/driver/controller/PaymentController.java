@@ -9,6 +9,7 @@ import com.itcentrex.adapters.requestModel.paySky.RefundTransactionRequest;
 import com.itcentrex.domain.requests.PayByCarteRequest;
 import com.itcentrex.domain.requests.PayByQrRequest;
 import com.itcentrex.domain.requests.RefundTransactionsRequest;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @AllArgsConstructor
+@Tag(name = "Gestion des paiements")
+
 @RequestMapping("/api/v1")
 @Slf4j
 public class PaymentController {
