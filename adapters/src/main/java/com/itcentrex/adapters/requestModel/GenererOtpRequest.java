@@ -11,4 +11,5 @@ import lombok.Setter;
 @Setter
 public class GenererOtpRequest {
 	private String email;
+	private String numero;
 }

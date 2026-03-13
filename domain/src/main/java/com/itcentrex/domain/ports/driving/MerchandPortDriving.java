@@ -8,4 +8,6 @@ public interface MerchandPortDriving {
 	Merchand saveMerchand(Merchand merchand);
 
 	Merchand findByEmail(String email);
+	Merchand findByRefMerchant(String refMerchant);
+	Merchand findBycontactPersonMobile(String contactPersonMobile);
 }

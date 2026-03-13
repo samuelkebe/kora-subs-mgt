@@ -23,7 +23,7 @@ public class OtpController {
 
 
 
-    @PostMapping("/users/verifier-otp")
+    @PostMapping("/verifier-otp")
     public ResponseEntity<?> verifierOtp(@RequestBody VerifierCodeOtpRequest verifierCodeOtpRequest) {
         String message;
         Boolean isExist = otpFacade.verifierOtp(verifierCodeOtpRequest.getOtp());
@@ -36,10 +36,15 @@ public class OtpController {
         return new ResponseEntity<>(responseApi, HttpStatus.OK);
     }
 
-
+    @PostMapping("/sms/generer-otp")
+    public ResponseEntity<?> genererCodeOtpBySMS(@RequestBody GenererOtpRequest genererOtpRequest) throws IOException {
+        otpFacade.genererSMSOtp(genererOtpRequest.getNumero());
+        return new ResponseEntity<>(new ResponseApi("Code OTP généré avec succès", HttpStatus.OK.value(), null), HttpStatus.OK);
+    }
     @PostMapping("/generer-otp")
-    public ResponseEntity<?> genererCodeOtpClientByEmail(@RequestBody GenererOtpRequest genererOtpRequest) throws IOException {
+    public ResponseEntity<?> genererCodeOtpByEmail(@RequestBody GenererOtpRequest genererOtpRequest) throws IOException {
         otpFacade.genererCodeOtp(genererOtpRequest.getEmail());
         return new ResponseEntity<>(new ResponseApi("Code OTP généré avec succès", HttpStatus.OK.value(), null), HttpStatus.OK);
     }
+
 }

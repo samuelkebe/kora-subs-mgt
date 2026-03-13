@@ -15,10 +15,11 @@ public class OtpFacade {
 
 
 
-
-
     public void genererCodeOtp(String email) throws IOException {
         otpPort.genererMailOtp(email);
+    }
+    public void genererSMSOtp(String numero) throws IOException {
+        otpPort.genererSmsOtp(numero);
     }
 
 
