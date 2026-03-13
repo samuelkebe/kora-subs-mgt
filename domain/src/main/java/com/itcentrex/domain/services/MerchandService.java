@@ -160,6 +160,11 @@ public class MerchandService implements MerchandPortDriver {
 		if (merchandExist != null)
 			throw new EntityAlreadyExistsException("Un marchand existe déjà avec cet email");
 
+		//On verifie que le merchant name existe
+		Merchand merchandNameExist = merchandPortDriving.findBymerchantName(merchantRequest.getMerchantName());
+		if (merchandNameExist != null)
+			throw new EntityAlreadyExistsException("Un marchand existe déjà avec ce nom");
+
 		// On appelle PaySky pour save le marchand
 		MerchantSuccessResponse merchandResponse;
 		try {

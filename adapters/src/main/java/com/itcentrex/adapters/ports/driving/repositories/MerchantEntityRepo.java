@@ -17,4 +17,6 @@ public interface MerchantEntityRepo extends JpaRepository<MerchandEntity, Intege
 	Optional<MerchandEntity> findByEmail(String email);
 
     Optional<MerchandEntity> findBycontactPersonMobile(String contactPersonMobile);
+
+    Optional<MerchandEntity> findBymerchantName(String merchantName);
 }

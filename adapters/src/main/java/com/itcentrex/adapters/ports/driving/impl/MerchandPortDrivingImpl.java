@@ -25,6 +25,11 @@ public class MerchandPortDrivingImpl implements MerchandPortDriving {
 	}
 
 	@Override
+	public Merchand findBymerchantName(String merchantName) {
+		return merchantEntityRepo.findBymerchantName(merchantName).map(MerchandEntity::toDomain).orElse(null);
+	}
+
+	@Override
 	public Merchand findByRefMerchant(String refMerchant) {
 		return merchantEntityRepo.findByRefMerchant(refMerchant).map(MerchandEntity::toDomain).orElse(null);
 	}
