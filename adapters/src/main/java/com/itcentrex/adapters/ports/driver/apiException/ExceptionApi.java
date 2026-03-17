@@ -397,13 +397,13 @@ public class ExceptionApi {
 	@ExceptionHandler(BadCredentialsException.class)
 	public ResponseEntity<Object> handleBadCredentialsException(BadCredentialsException ex) {
 		Map<String, String> errors = new HashMap<>();
-		errors.put("message", getUserFriendlyMessage(ex));
+		errors.put("message", "Login ou mot de passe incorrect");
 		ApiErrorResponse apiErrorResponse = new ApiErrorResponse();
 		apiErrorResponse.setStatus("error");
-		apiErrorResponse.setMessage("Bad credentials");
-		apiErrorResponse.setCode(HttpStatus.UNAUTHORIZED.value());
+		apiErrorResponse.setMessage("Login ou mot de passe incorrect");
+		apiErrorResponse.setCode(HttpStatus.BAD_REQUEST.value());
 		apiErrorResponse.setErrors(errors);
-		return new ResponseEntity<>(apiErrorResponse, HttpStatus.UNAUTHORIZED);
+		return new ResponseEntity<>(apiErrorResponse, HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(AccessDeniedException.class)
@@ -421,7 +421,7 @@ public class ExceptionApi {
 	@ExceptionHandler(ExpiredJwtException.class)
 	public ResponseEntity<Object> expiredJwtException(ExpiredJwtException ex) {
 		Map<String, String> errors = new HashMap<>();
-		errors.put("message", getUserFriendlyMessage(ex));
+		errors.put("message", "Session expirée");
 		ApiErrorResponse apiErrorResponse = new ApiErrorResponse();
 		apiErrorResponse.setStatus("error");
 		apiErrorResponse.setMessage("Expired JWT Token");
