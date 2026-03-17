@@ -174,13 +174,14 @@ public class MerchandService implements MerchandPortDriver {
 			throw new RuntimeException("Erreur lors de la création du marchand chez PaySky");
 		}
 
-		System.out.println("merchandResponse :::: "+ merchandResponse);
+		System.out.println("merchandResponse :::: " + merchandResponse);
 		if (merchandResponse != null && merchandResponse.getMerchantId() == null && !merchandResponse.getSuccess()) {
 			String message = merchandResponse.getMessage();
 			throw new BadRequestException(message);
 		}
 
 		// On construit le marchand et on l'enregistre
+		assert merchandResponse != null;
 		Merchand merchandSaved = merchandPortDriving.saveMerchand(
 				buildMarchandToSave(merchantRequest, merchandResponse)
 		);

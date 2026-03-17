@@ -18,11 +18,11 @@ public class PaymentFacade {
 	private PaymentPortDriver paymentPortDriver;
 
 	public PayByCardResponse payByCard(PayByCarteRequest payByCardRequest) {
-		 return paymentPortDriver.payByCard(payByCardRequest);
+		return paymentPortDriver.payByCard(payByCardRequest);
 	}
 
 	public PayByQrResponse payByQr(PayByQrRequest payByQrRequest) {
-		return  paymentPortDriver.payByQr(payByQrRequest);
+		return paymentPortDriver.payByQr(payByQrRequest);
 	}
 
 	public RefundTransactionResponse refundTransaction(RefundTransactionsRequest refundTransactionRequest) {

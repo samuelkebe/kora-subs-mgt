@@ -12,18 +12,20 @@ import com.itcentrex.domain.responses.*;
 import java.util.List;
 
 public interface PaySkyRecipient {
-    AuthResponse authentification();
+	AuthResponse authentification();
 
-    MerchantSuccessResponse createMerchandRequest(MerchantRequest merchantRequest);
-    List<Coutries> getCountriesWithCities();
-    List<CategoryCode> getCategoryCodes();
-    List<Bank> getBanks();
+	MerchantSuccessResponse createMerchandRequest(MerchantRequest merchantRequest);
 
+	List<Coutries> getCountriesWithCities();
 
-    PayByCardResponse payByCard(PayByCarteRequest payByCardRequest);
+	List<CategoryCode> getCategoryCodes();
 
-    PayByQrResponse payByQrCode(PayByQrRequest payByQrRequest);
+	List<Bank> getBanks();
 
-    RefundTransactionResponse refundTransaction(RefundTransactionsRequest refundTransactionRequest);
+	PayByCardResponse payByCard(PayByCarteRequest payByCardRequest);
+
+	PayByQrResponse payByQrCode(PayByQrRequest payByQrRequest);
+
+	RefundTransactionResponse refundTransaction(RefundTransactionsRequest refundTransactionRequest);
 
 }
