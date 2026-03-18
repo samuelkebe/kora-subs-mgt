@@ -631,6 +631,73 @@ public class PayByCardResponse {
 		this.decimalFraction = decimalFraction;
 	}
 
+	@Override
+	public String toString() {
+		return "PayByCardResponse{" +
+				"systemTxnId=" + systemTxnId +
+				", success=" + success +
+				", message='" + message + '\'' +
+				", statusCode=" + statusCode +
+				", actionCode='" + actionCode + '\'' +
+				", authCode='" + authCode + '\'' +
+				", refNumber='" + refNumber + '\'' +
+				", transactionNo='" + transactionNo + '\'' +
+				", systemReference=" + systemReference +
+				", networkReference='" + networkReference + '\'' +
+				", txnDate='" + txnDate + '\'' +
+				", receiptNumber='" + receiptNumber + '\'' +
+				", receiverAccountNumber='" + receiverAccountNumber + '\'' +
+				", receiverName='" + receiverName + '\'' +
+				", receiveScheme='" + receiveScheme + '\'' +
+				", merchantReference='" + merchantReference + '\'' +
+				", mwMessage='" + mwMessage + '\'' +
+				", mwActionCode='" + mwActionCode + '\'' +
+				", challengeRequired=" + challengeRequired +
+				", threeDSUrl='" + threeDSUrl + '\'' +
+				", threeDSTxnId='" + threeDSTxnId + '\'' +
+				", acsUrl='" + acsUrl + '\'' +
+				", paReq='" + paReq + '\'' +
+				", returnURL='" + returnURL + '\'' +
+				", responseURL='" + responseURL + '\'' +
+				", gatewayType='" + gatewayType + '\'' +
+				", paymentServerURL='" + paymentServerURL + '\'' +
+				", orderNumber='" + orderNumber + '\'' +
+				", directoryServerTransactionId='" + directoryServerTransactionId + '\'' +
+				", authenticationTransactionId='" + authenticationTransactionId + '\'' +
+				", cyberSourceMerchantId='" + cyberSourceMerchantId + '\'' +
+				", cyberSourceOrgUnitId='" + cyberSourceOrgUnitId + '\'' +
+				", cyberSourceFingerPrintOrgId='" + cyberSourceFingerPrintOrgId + '\'' +
+				", cyberSourceFingerPrintReference='" + cyberSourceFingerPrintReference + '\'' +
+				", fingerPrintServerUrl='" + fingerPrintServerUrl + '\'' +
+				", _3dHostCardinalJSUrl='" + _3dHostCardinalJSUrl + '\'' +
+				", displayData=" + displayData +
+				", pointMessage='" + pointMessage + '\'' +
+				", pointSuccess=" + pointSuccess +
+				", amountByPoint=" + amountByPoint +
+				", amountWithoutPoint=" + amountWithoutPoint +
+				", isSamsungPay=" + isSamsungPay +
+				", isApplePay=" + isApplePay +
+				", is3ds2=" + is3ds2 +
+				", isYalla=" + isYalla +
+				", lbxCallBackSecureHash='" + lbxCallBackSecureHash + '\'' +
+				", lbxCallBackDate='" + lbxCallBackDate + '\'' +
+				", isTopupSuccess=" + isTopupSuccess +
+				", invoiceVat=" + invoiceVat +
+				", services=" + services +
+				", invoiceAmount=" + invoiceAmount +
+				", invoiceFees=" + invoiceFees +
+				", totalAmount=" + totalAmount +
+				", tokenCustomerId='" + tokenCustomerId + '\'' +
+				", tokenCard='" + tokenCard + '\'' +
+				", transactionId='" + transactionId + '\'' +
+				", referenceId='" + referenceId + '\'' +
+				", secureHashData='" + secureHashData + '\'' +
+				", secureHash='" + secureHash + '\'' +
+				", isEnableRefund=" + isEnableRefund +
+				", isYallaRefundPending=" + isYallaRefundPending +
+				", decimalFraction=" + decimalFraction +
+				'}';
+	}
 
 	public static final class Builder {
 		private Integer systemTxnId;

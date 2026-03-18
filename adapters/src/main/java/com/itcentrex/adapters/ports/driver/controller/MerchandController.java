@@ -1,6 +1,5 @@
 package com.itcentrex.adapters.ports.driver.controller;
 
-import com.itcentrex.adapters.config.JwtAuthFilter;
 import com.itcentrex.adapters.ports.driver.apiException.ResponseApi;
 import com.itcentrex.adapters.ports.driver.facades.MarchandFacade;
 import com.itcentrex.adapters.requestModel.paySky.MerchandRequest;
@@ -9,8 +8,6 @@ import com.itcentrex.domain.models.paySky.CategoryCode;
 import com.itcentrex.domain.models.paySky.Coutries;
 import com.itcentrex.domain.requests.MerchantRequest;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -18,18 +15,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
 @RestController
 @Tag(name = "Gestion des marchands")
-
 @RequestMapping("/api/v1/marchands")
 public class MerchandController {
 
-
+	private static final Logger log = LoggerFactory.getLogger(MerchandController.class);
 	private final MarchandFacade marchandFacade;
-	private static final Logger log = LoggerFactory.getLogger(JwtAuthFilter.class);
 
 	public MerchandController(MarchandFacade marchandFacade) {
 		this.marchandFacade = marchandFacade;
@@ -48,8 +41,7 @@ public class MerchandController {
 	 * Récupération des pays avec leurs villes
 	 */
 	@GetMapping("/countriesWithCities")
-	public ResponseEntity<ResponseApi>  getCountriesWithCities() {
-
+	public ResponseEntity<ResponseApi> getCountriesWithCities() {
 		List<Coutries> coutries = marchandFacade.getCountriesWithCities();
 		return new ResponseEntity<>(new ResponseApi("Success", HttpStatus.OK.value(), coutries), HttpStatus.OK);
 	}
