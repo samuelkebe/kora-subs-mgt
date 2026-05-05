@@ -3,9 +3,11 @@ package com.itcentrex.adapters.ports.driver.controller;
 
 import com.itcentrex.adapters.ports.driver.apiException.ResponseApi;
 import com.itcentrex.adapters.ports.driver.facades.PaymentFacade;
+import com.itcentrex.adapters.requestModel.paySky.FilterTransactionRequest;
 import com.itcentrex.adapters.requestModel.paySky.PayByCardRequest;
 import com.itcentrex.adapters.requestModel.paySky.PayByQrCodeRequest;
 import com.itcentrex.adapters.requestModel.paySky.RefundTransactionRequest;
+import com.itcentrex.domain.requests.FilterTransactionsRequest;
 import com.itcentrex.domain.requests.PayByCarteRequest;
 import com.itcentrex.domain.requests.PayByQrRequest;
 import com.itcentrex.domain.requests.RefundTransactionsRequest;
@@ -51,5 +53,13 @@ public class PaymentController {
 		log.info("RefundTransactionsRequest domain : {}", domain);
 		paymentFacade.refundTransaction(domain);
 		return new ResponseEntity<>(new ResponseApi("Success", HttpStatus.OK.value(), paymentFacade.refundTransaction(domain)), HttpStatus.OK);
+	}
+	@PostMapping("/filterTransactions")
+	public ResponseEntity<ResponseApi> filterTransactions(@RequestBody FilterTransactionRequest filterTransactionRequest) {
+		log.info("FilterTransactionRequest : {}", filterTransactionRequest);
+		FilterTransactionsRequest domain = FilterTransactionRequest.toDomain(filterTransactionRequest);
+		log.info("FilterTransactionsRequest domain : {}", domain);
+		paymentFacade.filterTransactions(domain);
+		return new ResponseEntity<>(new ResponseApi("Success", HttpStatus.OK.value(), paymentFacade.filterTransactions(domain)), HttpStatus.OK);
 	}
 }

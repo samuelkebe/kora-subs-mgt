@@ -5,9 +5,11 @@ import com.itcentrex.domain.ddd.DomaineService;
 import com.itcentrex.domain.exceptions.BadRequestException;
 import com.itcentrex.domain.ports.driver.PaymentPortDriver;
 import com.itcentrex.domain.ports.driving.recipients.PaySkyRecipient;
+import com.itcentrex.domain.requests.FilterTransactionsRequest;
 import com.itcentrex.domain.requests.PayByCarteRequest;
 import com.itcentrex.domain.requests.PayByQrRequest;
 import com.itcentrex.domain.requests.RefundTransactionsRequest;
+import com.itcentrex.domain.responses.FilterTransactionsResponse;
 import com.itcentrex.domain.responses.PayByCardResponse;
 import com.itcentrex.domain.responses.PayByQrResponse;
 import com.itcentrex.domain.responses.RefundTransactionResponse;
@@ -107,5 +109,10 @@ public class PaymentService implements PaymentPortDriver {
 	@Override
 	public RefundTransactionResponse refundTransaction(RefundTransactionsRequest refundTransactionRequest) {
 		return paySkyRecipient.refundTransaction(refundTransactionRequest);
+	}
+
+	@Override
+	public FilterTransactionsResponse filterTransactions(FilterTransactionsRequest filterTransactionsRequest) {
+		return paySkyRecipient.filterTransactions(filterTransactionsRequest);
 	}
 }

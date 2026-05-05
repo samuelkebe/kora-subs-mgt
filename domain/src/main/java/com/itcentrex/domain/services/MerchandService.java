@@ -6,15 +6,13 @@ import com.itcentrex.domain.ddd.DomaineService;
 import com.itcentrex.domain.exceptions.BadRequestException;
 import com.itcentrex.domain.exceptions.EntityAlreadyExistsException;
 import com.itcentrex.domain.models.Utilisateur;
-import com.itcentrex.domain.models.paySky.Bank;
-import com.itcentrex.domain.models.paySky.CategoryCode;
-import com.itcentrex.domain.models.paySky.Coutries;
-import com.itcentrex.domain.models.paySky.Merchand;
+import com.itcentrex.domain.models.paySky.*;
 import com.itcentrex.domain.ports.driver.MerchandPortDriver;
 import com.itcentrex.domain.ports.driver.UtilisateurPortDriving;
 import com.itcentrex.domain.ports.driving.MerchandPortDriving;
 import com.itcentrex.domain.ports.driving.recipients.NotifyRecipient;
 import com.itcentrex.domain.ports.driving.recipients.PaySkyRecipient;
+import com.itcentrex.domain.requests.MerchantDetailRequest;
 import com.itcentrex.domain.requests.MerchantRequest;
 import com.itcentrex.domain.responses.MerchantSuccessResponse;
 import com.itcentrex.domain.utils.AppUtils;
@@ -202,6 +200,11 @@ public class MerchandService implements MerchandPortDriver {
 		// On lui envoie ses accès
 		envoyerAccesMarchand(userSave.getLogin(), password);
 
+	}
+
+	@Override
+	public MerchandDetail getMerchantDetail(MerchantDetailRequest merchantDetailRequest) {
+		return paySkyRecipient.getMerchantDetail(merchantDetailRequest);
 	}
 
 	@Override

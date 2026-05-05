@@ -8,6 +8,7 @@ import com.itcentrex.domain.models.paySky.Bank;
 import com.itcentrex.domain.models.paySky.CategoryCode;
 import com.itcentrex.domain.models.paySky.Coutries;
 
+import com.itcentrex.domain.models.paySky.MerchandDetail;
 import com.itcentrex.domain.ports.driving.recipients.PaySkyRecipient;
 import com.itcentrex.domain.requests.*;
 import com.itcentrex.domain.responses.*;
@@ -189,6 +190,44 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 	}
 
 	@Override
+	public MerchandDetail getMerchantDetail(MerchantDetailRequest merchantDetailRequest) {
+		try {
+			log.info("MerchantDetailRequest : {}", merchantDetailRequest);
+
+			String accessToken = authentification().getAccessToken();
+
+			String url = UriComponentsBuilder.fromHttpUrl(paySkyUrl)
+					.path("/api/Vpos/GetMerchantDetails")
+					.toUriString();
+
+			log.info("url : {}", url);
+
+			HttpHeaders headers = new HttpHeaders();
+			headers.setContentType(MediaType.APPLICATION_JSON);
+			headers.setBearerAuth(accessToken);
+			HttpEntity<MerchantDetailRequest> request = new HttpEntity<>(merchantDetailRequest, headers);
+
+			ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
+					url,
+					HttpMethod.POST,
+					request,
+					new ParameterizedTypeReference<Map<String, Object>>() {
+					}
+			);
+
+			return objectMapper.convertValue(response.getBody(), MerchandDetail.class);
+		} catch (HttpServerErrorException | HttpClientErrorException e) {
+			log.error("Erreur client :Code : {}, Message : {}", e.getStatusCode(), e.getMessage());
+			throw e;
+		} catch (ResourceAccessException e) {
+			throw e;
+		} catch (Exception e) {
+			e.printStackTrace();
+			throw new RuntimeException("Une erreur s'est produite lors de la collecte des détails du marchand.");
+		}
+    }
+
+	@Override
 	public List<Bank> getBanks() {
 		try {
 			String accessToken = authentification().getAccessToken();
@@ -335,6 +374,45 @@ public class PaySkyRecipientImpl implements PaySkyRecipient {
 		} catch (Exception e) {
 			e.printStackTrace();
 			throw new RuntimeException("Une erreur s'est produite lors de l'extourne de la transaction.");
+		}
+	}
+
+	@Override
+	public FilterTransactionsResponse filterTransactions(FilterTransactionsRequest filterTransactionsRequest) {
+		try {
+			log.info("FilterTransactionsRequest : {}", filterTransactionsRequest);
+
+			String accessToken = authentification().getAccessToken();
+
+			String url = UriComponentsBuilder.fromHttpUrl(paySkyUrl)
+					.path("/api/Vpos/FilterTransactions")
+					.toUriString();
+
+			log.info("url : {}", url);
+
+			HttpHeaders headers = new HttpHeaders();
+			headers.setContentType(MediaType.APPLICATION_JSON);
+			headers.setBearerAuth(accessToken);
+			HttpEntity<FilterTransactionsRequest> request = new HttpEntity<>(filterTransactionsRequest, headers);
+
+			ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
+					url,
+					HttpMethod.POST,
+					request,
+					new ParameterizedTypeReference<Map<String, Object>>() {
+					}
+			);
+
+			assert response.getBody() != null;
+			return objectMapper.convertValue(response.getBody(), FilterTransactionsResponse.class);
+		} catch (HttpServerErrorException | HttpClientErrorException e) {
+			log.error("Erreur client :Code : {}, Message : {}", e.getStatusCode(), e.getMessage());
+			throw e;
+		} catch (ResourceAccessException e) {
+			throw e;
+		} catch (Exception e) {
+			e.printStackTrace();
+			throw new RuntimeException("Une erreur s'est produite lors du filtre des transactions.");
 		}
 	}
 }

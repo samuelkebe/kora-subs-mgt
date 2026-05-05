@@ -1,15 +1,13 @@
 package com.itcentrex.adapters.ports.driver.facades;
 
 
-import com.itcentrex.adapters.config.AuthService;
-import com.itcentrex.adapters.config.JwtAuthFilter;
 import com.itcentrex.domain.models.paySky.Bank;
 import com.itcentrex.domain.models.paySky.CategoryCode;
 import com.itcentrex.domain.models.paySky.Coutries;
+import com.itcentrex.domain.models.paySky.MerchandDetail;
 import com.itcentrex.domain.ports.driver.MerchandPortDriver;
+import com.itcentrex.domain.requests.MerchantDetailRequest;
 import com.itcentrex.domain.requests.MerchantRequest;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,6 +31,10 @@ public class MarchandFacade {
 
 	public List<CategoryCode> getCategoryCodes() {
 		return merchandPortDriver.getCategoryCodes();
+	}
+
+	public MerchandDetail getMerchandDetail(MerchantDetailRequest merchantDetailRequest) {
+		return merchandPortDriver.getMerchantDetail(merchantDetailRequest);
 	}
 
 	public List<Coutries> getCountriesWithCities() {

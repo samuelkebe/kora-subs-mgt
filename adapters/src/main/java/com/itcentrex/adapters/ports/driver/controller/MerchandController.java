@@ -6,6 +6,8 @@ import com.itcentrex.adapters.requestModel.paySky.MerchandRequest;
 import com.itcentrex.domain.models.paySky.Bank;
 import com.itcentrex.domain.models.paySky.CategoryCode;
 import com.itcentrex.domain.models.paySky.Coutries;
+import com.itcentrex.domain.models.paySky.MerchandDetail;
+import com.itcentrex.domain.requests.MerchantDetailRequest;
 import com.itcentrex.domain.requests.MerchantRequest;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
@@ -45,6 +47,16 @@ public class MerchandController {
 		List<Coutries> coutries = marchandFacade.getCountriesWithCities();
 		return new ResponseEntity<>(new ResponseApi("Success", HttpStatus.OK.value(), coutries), HttpStatus.OK);
 	}
+
+	/**
+	 * Récupération des détails du marchand par marchandId
+	 */
+	@PostMapping("/merchantDetails")
+	public ResponseEntity<ResponseApi> getMerchantDetail(@RequestBody MerchantDetailRequest merchantDetailRequest) {
+		 MerchandDetail marchandDetail = marchandFacade.getMerchandDetail(merchantDetailRequest);
+		return new ResponseEntity<>(new ResponseApi("Success", HttpStatus.OK.value(), marchandDetail), HttpStatus.OK);
+	}
+
 
 	/**
 	 * Récupération des catégories marchandes
