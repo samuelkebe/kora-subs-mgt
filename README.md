@@ -24,8 +24,6 @@ Le service prend en charge les fonctionnalités suivantes :
 
 * Authentification des utilisateurs
 * Gestion des comptes utilisateurs
-* Gestion des rôles
-* Gestion des profils
 * Activation et désactivation des comptes
 * Réinitialisation des mots de passe
 * Validation des accès aux différentes applications
