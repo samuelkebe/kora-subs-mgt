@@ -9,7 +9,6 @@ public class Merchand {
 	private String bankMerchantAdminUserName;
 	private String merchantName;
 	private Integer bankId;
-
 	private String fullName;
 	private String address1;
 	private String contactPersonMobile;
