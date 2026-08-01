@@ -1,0 +1,169 @@
+<html class="sg-campaigns" data-editor-version="2" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Accès à votre espace Kora</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #1D2233;
+            background-color: #F6F3EC;
+            margin: 0;
+            padding: 0;
+        }
+
+        .wrapper {
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .brand-header {
+            background-color: #1B2340;
+            border-radius: 12px 12px 0 0;
+            padding: 28px 40px;
+            text-align: left;
+        }
+
+        .brand-header .brand-name {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #E8A93E;
+            letter-spacing: 0.01em;
+        }
+
+        .brand-header .brand-tagline {
+            font-size: 12px;
+            color: #A9B0CC;
+            margin-top: 4px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px 40px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 12px rgba(27,35,64,0.08);
+            border: 1px solid #E4E0D6;
+            border-top: none;
+        }
+
+        h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1B2340;
+            margin: 0 0 20px;
+        }
+
+        p {
+            margin: 12px 0;
+            color: #555555;
+        }
+
+        .credentials-box {
+            background-color: #FBEACB;
+            border-left: 5px solid #E8A93E;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        .credentials-box p {
+            margin: 8px 0;
+            font-size: 15px;
+            color: #1D2233;
+        }
+
+        .credentials-box strong {
+            display: inline-block;
+            width: 100px;
+            color: #B9822A;
+        }
+
+        .btn-login-wrapper {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .btn-login {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #E8A93E;
+            color: #1B2340 !important;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background-color: #B9822A;
+        }
+
+        .footer {
+            margin-top: 24px;
+            font-size: 12px;
+            color: #6B7280;
+            text-align: center;
+        }
+
+        @media screen and (max-width: 650px) {
+            .wrapper {
+                width: 90%;
+            }
+
+            .brand-header {
+                padding: 22px 20px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .credentials-box strong {
+                width: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="brand-header">
+        <div class="brand-name">Kora</div>
+        <div class="brand-tagline">Présence et congés, simplifiés</div>
+    </div>
+
+    <div class="container">
+        <h1>Bienvenue sur Kora</h1>
+
+        <p>Bonjour cher collaborateur,</p>
+
+        <p>
+            Votre inscription a été effectuée avec succès. Vous pouvez maintenant accéder à votre espace avec vos identifiants personnels :
+        </p>
+
+        <div class="credentials-box">
+            <p><strong>Login :</strong> {{LOGIN}}</p>
+            <p><strong>Password :</strong> {{PASSWORD}}</p>
+        </div>
+
+        <p>
+            Pour des raisons de sécurité, nous vous recommandons de modifier votre mot de passe lors de votre première connexion.
+        </p>
+
+        <div class="btn-login-wrapper">
+            <a href="#" class="btn-login">Accéder à mon espace</a>
+        </div>
+
+        <p>Cordialement,<br>
+            <strong>Service Kora</strong>
+        </p>
+
+        <div class="footer">
+            &copy; 2026 Kora. Tous droits réservés.
+        </div>
+    </div>
+</div>
+</body>
+</html>

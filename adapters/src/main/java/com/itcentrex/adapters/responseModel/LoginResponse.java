@@ -13,9 +13,9 @@ public class LoginResponse {
     private String accessToken;
     private String refreshToken;
     private int expiresIn;
-    @JsonProperty("isFisrtConnection")
-    private boolean isFisrtConnection;
-    private String refMerchent;
+//    @JsonProperty("isFisrtConnection")
+//    private boolean isFisrtConnection;
+    private String refCollaborateur;
 
 
 }

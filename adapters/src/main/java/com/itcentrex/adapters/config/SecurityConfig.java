@@ -40,27 +40,31 @@ public class SecurityConfig {
 					.cors(AbstractHttpConfigurer::disable)
 					.csrf(AbstractHttpConfigurer::disable)
 					.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+//					.authorizeHttpRequests(auth -> auth
+//							.requestMatchers("/", "/favicon.ico", "*.xhtml", "/test/**").permitAll()
+//							// Swagger & OpenAPI
+//							.requestMatchers(
+//									"/swagger-ui.html",
+//									"/swagger-ui/**",
+//									"/v3/api-docs/**",
+//									"/swagger-resources/**",
+//									"/webjars/**",
+//									"/gimpay/**"
+//							).permitAll()
+//							// tes propres endpoints
+//
+//							.requestMatchers("/api/v1/auth/**").permitAll()
+//							.requestMatchers("/api/v1/collaborateurs/**").permitAll()
+//							.requestMatchers("/api/v1/marchands/**").permitAll()
+//							.requestMatchers("/api/v1/**").permitAll()
+//							.requestMatchers("/content/starter.xhtml").permitAll()
+//							.requestMatchers("/health/**").permitAll()
+//							.requestMatchers(HttpMethod.GET, "/error").permitAll()
+//							// tout le reste doit être authentifié
+//							.anyRequest().authenticated()
+//					)
 					.authorizeHttpRequests(auth -> auth
-							.requestMatchers("/", "/favicon.ico", "*.xhtml", "/test/**").permitAll()
-							// Swagger & OpenAPI
-							.requestMatchers(
-									"/swagger-ui.html",
-									"/swagger-ui/**",
-									"/v3/api-docs/**",
-									"/swagger-resources/**",
-									"/webjars/**",
-									"/gimpay/**"
-							).permitAll()
-							// tes propres endpoints
-
-							.requestMatchers("/api/v1/auth/**").permitAll()
-							.requestMatchers("/api/v1/**").permitAll()
-							.requestMatchers("/api/v1/marchands/**").permitAll()
-							.requestMatchers("/content/starter.xhtml").permitAll()
-							.requestMatchers("/health/**").permitAll()
-							.requestMatchers(HttpMethod.GET, "/error").permitAll()
-							// tout le reste doit être authentifié
-							.anyRequest().authenticated()
+							.anyRequest().permitAll()
 					)
 					.exceptionHandling(exception -> exception
 							.authenticationEntryPoint((request, response, authException) -> {

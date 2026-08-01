@@ -30,5 +30,5 @@ public class SignUpRequest {
 //	@NotEmpty(message = "La reference de l'abonnement est obligatoire")
 	@NotNull(message = "Le role est obligatoire")
 	private Role role;
-	private String refMerchent;
+	private String refCollaborateur;
 }

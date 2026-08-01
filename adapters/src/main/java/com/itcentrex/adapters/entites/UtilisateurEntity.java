@@ -30,9 +30,9 @@ public class UtilisateurEntity {
     private Boolean statutActif;
     @Enumerated(EnumType.STRING)
     private Role role;
-    private boolean isFisrtConnection;
+//    private boolean isFisrtConnection;
     @Column(unique = true, length = 25)
-    private String refMerchent;
+    private String refCollaborateur;
 
     public UtilisateurEntity() {
     }
@@ -49,8 +49,8 @@ public class UtilisateurEntity {
                 .datePasswordExpire(utilisateur.getDatePasswordExpire())
                 .statutActif(utilisateur.getStatutActif())
                 .role(utilisateur.getRole())
-                .isFisrtConnection(utilisateur.isFisrtConnection())
-                .refMerchent(utilisateur.getrefMerchent())
+//                .isFisrtConnection(utilisateur.isFisrtConnection())
+                .refCollaborateur(utilisateur.getRefCollaborateur())
                 .build();
     }
 
@@ -66,8 +66,8 @@ public class UtilisateurEntity {
                 .datePasswordExpire(datePasswordExpire)
                 .statutActif(statutActif)
                 .role(role)
-                .isFisrtConnection(isFisrtConnection)
-                .refMerchent(refMerchent)
+//                .isFisrtConnection(isFisrtConnection)
+                .refCollaborateur(refCollaborateur)
                 .build();
     }
 

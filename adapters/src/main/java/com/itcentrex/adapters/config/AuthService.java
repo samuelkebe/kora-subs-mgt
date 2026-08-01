@@ -1,15 +1,15 @@
 package com.itcentrex.adapters.config;
 
 
-import com.itcentrex.adapters.entites.MerchandEntity;
+import com.itcentrex.adapters.entites.CollaborateurEntity;
 import com.itcentrex.adapters.entites.UtilisateurEntity;
-import com.itcentrex.adapters.ports.driving.repositories.MerchantEntityRepo;
+import com.itcentrex.adapters.ports.driving.repositories.CollaborateurRepository;
 import com.itcentrex.adapters.ports.driving.repositories.UtilisateurRepository;
 import com.itcentrex.adapters.requestModel.SignUpRequest;
 import com.itcentrex.adapters.requestModel.UpdateUserPasswordForgetRequest;
 import com.itcentrex.adapters.requestModel.UpdateUserPasswordRequest;
+import com.itcentrex.adapters.responseModel.CollaborateurResponse;
 import com.itcentrex.adapters.responseModel.LoginResponse;
-import com.itcentrex.adapters.responseModel.MerchantResponse;
 import com.itcentrex.domain.exceptions.BadRequestException;
 import com.itcentrex.domain.models.Utilisateur;
 import com.itcentrex.domain.ports.driving.GererUtilisateurPortDriver;
@@ -39,14 +39,14 @@ public class AuthService {
 	private final PasswordEncoder passwordEncoder;
 	private final AuthenticationManager authenticationManager;
 	private final GererUtilisateurPortDriver gererUtilisateurPortDriver;
-	private final MerchantEntityRepo merchantEntityRepo;
+	private final CollaborateurRepository collaborateurRepository;
 
-	public AuthService(UtilisateurRepository userRepo, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager, GererUtilisateurPortDriver gererUtilisateurPortDriver, MerchantEntityRepo merchantEntityRepo) {
+	public AuthService(UtilisateurRepository userRepo, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager, GererUtilisateurPortDriver gererUtilisateurPortDriver, CollaborateurRepository collaborateurRepository) {
 		this.userRepo = userRepo;
 		this.passwordEncoder = passwordEncoder;
 		this.authenticationManager = authenticationManager;
 		this.gererUtilisateurPortDriver = gererUtilisateurPortDriver;
-		this.merchantEntityRepo = merchantEntityRepo;
+		this.collaborateurRepository = collaborateurRepository;
 	}
 
 
@@ -62,9 +62,9 @@ public class AuthService {
 				.login(signUpRequest.getLogin())
 				.password(hashedPassword)
 				.role(signUpRequest.getRole())
-				.isFisrtConnection(true)
+//				.isFisrtConnection(true)
 				.createdAt(LocalDateTime.now())
-				.refMerchent(signUpRequest.getRefMerchent())
+				.refCollaborateur(signUpRequest.getRefCollaborateur())
 				.build();
 		return userRepo.save(newUser);
 	}
@@ -89,12 +89,12 @@ public class AuthService {
 					.accessToken(accessToken)
 					.refreshToken(refreshToken)
 					.expiresIn(JwtHelper.getAccesTokenMinutes())
-					.isFisrtConnection(user.get().isFisrtConnection())
-					.refMerchent(user.get().getRefMerchent())
+//					.isFisrtConnection(user.get().isFisrtConnection())
+					.refCollaborateur(user.get().getRefCollaborateur())
 					.build();
 
 			user.get().setDateDernConnexion(LocalDateTime.now());
-			user.get().setFisrtConnection(false);
+//			user.get().setFisrtConnection(false);
 			userRepo.save(user.get());
 //            saveActivite(login, terminalId, terminalModel, terminalMarque, terminalIp, user.get().getRefAbonnement());
 			return build;
@@ -144,7 +144,7 @@ public class AuthService {
 			if (!authenticate.isAuthenticated()) throw new AccessDeniedException("Mot de passe incorrect");
 			user.get().setPassword(passwordEncoder.encode(updateUserPasswordRequest.getNewPassword()));
 			user.get().setDateDernConnexion(LocalDateTime.now());
-			user.get().setFisrtConnection(false);
+//			user.get().setFisrtConnection(false);
 			userRepo.save(user.get());
 		} catch (AccessDeniedException e) {
 			throw new RuntimeException(e);
@@ -162,7 +162,7 @@ public class AuthService {
 //		if (!authenticate.isAuthenticated()) throw new AccessDeniedException("Mot de passe incorrect");
 		user.get().setPassword(passwordEncoder.encode(updateUserPasswordForgetRequest.getNewPassword()));
 		user.get().setDateDernConnexion(LocalDateTime.now());
-		user.get().setFisrtConnection(false);
+//		user.get().setFisrtConnection(false);
 		userRepo.save(user.get());
 
 	}
@@ -180,8 +180,8 @@ public class AuthService {
 			return LoginResponse.builder()
 					.accessToken(accessToken)
 					.expiresIn(JwtHelper.getAccesTokenMinutes())
-					.isFisrtConnection(user.get().isFisrtConnection())
-					.refMerchent(user.get().getRefMerchent())
+//					.isFisrtConnection(user.get().isFisrtConnection())
+					.refCollaborateur(user.get().getRefCollaborateur())
 					.build();
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -189,7 +189,7 @@ public class AuthService {
 		}
 	}
 
-	public MerchantResponse getUserConnected() {
+	public CollaborateurResponse getUserConnected() {
 
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
@@ -201,8 +201,8 @@ public class AuthService {
 		System.out.println(" user connected ***" + appUser.getUsername() + " *** with id: " + appUser.getId());
 		Optional<UtilisateurEntity> utilisateur = userRepo.findByLogin(appUser.getUsername());
 		if (utilisateur.isEmpty()) throw new AccessDeniedException("Aucun utilisateur trouvé avec ce login");
-		MerchandEntity merchandEntity = merchantEntityRepo.findByRefMerchant(utilisateur.get().getRefMerchent()).orElseThrow(() -> new AccessDeniedException("Aucun marchand trouvé pour cet utilisateur"));
+		CollaborateurEntity collaborateur = collaborateurRepository.findByRefCollaborateur(utilisateur.get().getRefCollaborateur()).orElseThrow(() -> new AccessDeniedException("Aucun collaborateur trouvé pour cet utilisateur"));
 
-		return MerchantResponse.toResponse(merchandEntity);
+		return CollaborateurResponse.toResponse(collaborateur);
 	}
 }
