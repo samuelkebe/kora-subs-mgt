@@ -12,22 +12,23 @@ public class CollaborateurRequest {
     private String prenom;
     private String telephone;
     private String emailProfessionnelle;
+    private String refCollaborateur;
     private StatutCollaborateur statutCollaborateur;
     private TypeCollaborateur typeCollaborateur;
 
     public CollaborateurRequest() {
     }
 
-    private CollaborateurRequest(Builder builder) {
-        setId(builder.id);
-        setNom(builder.nom);
-        setPrenom(builder.prenom);
-        setTelephone(builder.telephone);
-        setEmailProfessionnelle(builder.emailProfessionnelle);
-        setStatutCollaborateur(builder.statutCollaborateur);
-        setTypeCollaborateur(builder.typeCollaborateur);
+    public CollaborateurRequest(Integer id, String nom, String prenom, String telephone, String emailProfessionnelle, String refCollaborateur, StatutCollaborateur statutCollaborateur, TypeCollaborateur typeCollaborateur) {
+        this.id = id;
+        this.nom = nom;
+        this.prenom = prenom;
+        this.telephone = telephone;
+        this.emailProfessionnelle = emailProfessionnelle;
+        this.refCollaborateur = refCollaborateur;
+        this.statutCollaborateur = statutCollaborateur;
+        this.typeCollaborateur = typeCollaborateur;
     }
-
 
     public Integer getId() {
         return id;
@@ -69,6 +70,14 @@ public class CollaborateurRequest {
         this.emailProfessionnelle = emailProfessionnelle;
     }
 
+    public String getRefCollaborateur() {
+        return refCollaborateur;
+    }
+
+    public void setRefCollaborateur(String refCollaborateur) {
+        this.refCollaborateur = refCollaborateur;
+    }
+
     public StatutCollaborateur getStatutCollaborateur() {
         return statutCollaborateur;
     }
@@ -85,6 +94,31 @@ public class CollaborateurRequest {
         this.typeCollaborateur = typeCollaborateur;
     }
 
+    private CollaborateurRequest(Builder builder) {
+        id = builder.id;
+        nom = builder.nom;
+        prenom = builder.prenom;
+        telephone = builder.telephone;
+        emailProfessionnelle = builder.emailProfessionnelle;
+        refCollaborateur = builder.refCollaborateur;
+        statutCollaborateur = builder.statutCollaborateur;
+        typeCollaborateur = builder.typeCollaborateur;
+    }
+
+
+    @Override
+    public String toString() {
+        return "CollaborateurRequest{" +
+                "id=" + id +
+                ", nom='" + nom + '\'' +
+                ", prenom='" + prenom + '\'' +
+                ", telephone='" + telephone + '\'' +
+                ", emailProfessionnelle='" + emailProfessionnelle + '\'' +
+                ", refCollaborateur='" + refCollaborateur + '\'' +
+                ", statutCollaborateur=" + statutCollaborateur +
+                ", typeCollaborateur=" + typeCollaborateur +
+                '}';
+    }
 
     public static final class Builder {
         private Integer id;
@@ -92,6 +126,7 @@ public class CollaborateurRequest {
         private String prenom;
         private String telephone;
         private String emailProfessionnelle;
+        private String refCollaborateur;
         private StatutCollaborateur statutCollaborateur;
         private TypeCollaborateur typeCollaborateur;
 
@@ -123,6 +158,11 @@ public class CollaborateurRequest {
             return this;
         }
 
+        public Builder refCollaborateur(String val) {
+            refCollaborateur = val;
+            return this;
+        }
+
         public Builder statutCollaborateur(StatutCollaborateur val) {
             statutCollaborateur = val;
             return this;
@@ -136,18 +176,5 @@ public class CollaborateurRequest {
         public CollaborateurRequest build() {
             return new CollaborateurRequest(this);
         }
-    }
-
-    @Override
-    public String toString() {
-        return "CollaborateurRequest{" +
-                "id=" + id +
-                ", nom='" + nom + '\'' +
-                ", prenom='" + prenom + '\'' +
-                ", telephone='" + telephone + '\'' +
-                ", emailProfessionnelle='" + emailProfessionnelle + '\'' +
-                ", statutCollaborateur=" + statutCollaborateur +
-                ", typeCollaborateur=" + typeCollaborateur +
-                '}';
     }
 }

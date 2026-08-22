@@ -11,8 +11,13 @@ import com.itcentrex.domain.models.enums.TypeCollaborateur;
 import com.itcentrex.domain.ports.driver.CollaborateurPort;
 import com.itcentrex.domain.ports.driver.UtilisateurPortDriving;
 import com.itcentrex.domain.ports.driving.CollaborateurRepo;
+import com.itcentrex.domain.ports.driving.recipients.CongeRecipient;
 import com.itcentrex.domain.ports.driving.recipients.NotifyRecipient;
+import com.itcentrex.domain.ports.driving.recipients.PointageRecipient;
 import com.itcentrex.domain.requests.CollaborateurRequest;
+import com.itcentrex.domain.requests.CongeRequest;
+import com.itcentrex.domain.requests.PointageRequest;
+import com.itcentrex.domain.utils.AppUtils;
 import com.itcentrex.domain.utils.RandomPasswordGenerator;
 
 import java.time.LocalDateTime;
@@ -24,11 +29,16 @@ public class CollaborateurService implements CollaborateurPort {
     private CollaborateurRepo collaborateurRepo;
     private final UtilisateurPortDriving utilisateurPortDriving;
     private final NotifyRecipient notifyRecipient;
+    private final PointageRecipient pointageRecipient;
+    private final CongeRecipient congeRecipient;
 
-    public CollaborateurService(CollaborateurRepo collaborateurRepo, UtilisateurPortDriving utilisateurPortDriving, NotifyRecipient notifyRecipient) {
+
+    public CollaborateurService(CollaborateurRepo collaborateurRepo, UtilisateurPortDriving utilisateurPortDriving, NotifyRecipient notifyRecipient, PointageRecipient pointageRecipient, CongeRecipient congeRecipient) {
         this.collaborateurRepo = collaborateurRepo;
         this.utilisateurPortDriving = utilisateurPortDriving;
         this.notifyRecipient = notifyRecipient;
+        this.pointageRecipient = pointageRecipient;
+        this.congeRecipient = congeRecipient;
     }
 
     @Override
@@ -57,6 +67,7 @@ public class CollaborateurService implements CollaborateurPort {
                 .prenom(collaborateurRequest.getPrenom())
                 .telephone(collaborateurRequest.getTelephone())
                 .emailProfessionnelle(collaborateurRequest.getEmailProfessionnelle())
+                .refCollaborateur(collaborateurRequest.getRefCollaborateur())
                 .statutCollaborateur(StatutCollaborateur.ACTIF)
                 .typeCollaborateur(collaborateurRequest.getTypeCollaborateur())
                 .dateCreation(LocalDateTime.now())
@@ -82,6 +93,16 @@ public class CollaborateurService implements CollaborateurPort {
 
     }
 
+    @Override
+    public void pointer(PointageRequest pointageRequest) {
+        pointageRecipient.pointer(pointageRequest);
+    }
+
+    @Override
+    public void demanderConge(CongeRequest congeRequest) {
+        congeRecipient.creerConge(congeRequest);
+    }
+
     private void envoyerAccesCollaborateur(String email, String password) {
         try {
             MailRequest mailRequest = new MailRequest();
@@ -105,7 +126,7 @@ public class CollaborateurService implements CollaborateurPort {
             }
 
             mailRequest.setContent(content);
-            notifyRecipient.envoyerMail(mailRequest);
+//            notifyRecipient.envoyerMail(mailRequest);
         } catch (Exception e) {
             e.printStackTrace();
             throw new RuntimeException("Une erreur est survenue");

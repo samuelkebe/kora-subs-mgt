@@ -16,30 +16,20 @@ public class Collaborateur {
     private TypeCollaborateur typeCollaborateur;
     private Utilisateur utilisateurCollaborateur;
 
-    public Collaborateur(Integer id, String refCollaborateur, LocalDateTime dateCreation, StatutCollaborateur statutCollaborateur, String nom, String prenom, String telephone, String emailProfessionnelle, TypeCollaborateur typeCollaborateur, Utilisateur utilisateurCollaborateur) {
+    public Collaborateur() {
+    }
+
+    public Collaborateur(Integer id, String refCollaborateur, LocalDateTime dateCreation, String nom, String prenom, String telephone, String emailProfessionnelle, StatutCollaborateur statutCollaborateur, TypeCollaborateur typeCollaborateur, Utilisateur utilisateurCollaborateur) {
         this.id = id;
         this.refCollaborateur = refCollaborateur;
         this.dateCreation = dateCreation;
         this.nom = nom;
         this.prenom = prenom;
-        this.statutCollaborateur = statutCollaborateur;
         this.telephone = telephone;
         this.emailProfessionnelle = emailProfessionnelle;
+        this.statutCollaborateur = statutCollaborateur;
         this.typeCollaborateur = typeCollaborateur;
         this.utilisateurCollaborateur = utilisateurCollaborateur;
-    }
-
-    private Collaborateur(Builder builder) {
-        setId(builder.id);
-        setRefCollaborateur(builder.refCollaborateur);
-        setDateCreation(builder.dateCreation);
-        setNom(builder.nom);
-        setPrenom(builder.prenom);
-        setTelephone(builder.telephone);
-        setEmailProfessionnelle(builder.emailProfessionnelle);
-        setStatutCollaborateur(builder.statutCollaborateur);
-        setTypeCollaborateur(builder.typeCollaborateur);
-        setUtilisateurCollaborateur(builder.utilisateurCollaborateur);
     }
 
     public Integer getId() {
@@ -82,8 +72,6 @@ public class Collaborateur {
         this.prenom = prenom;
     }
 
-
-
     public String getTelephone() {
         return telephone;
     }
@@ -92,21 +80,12 @@ public class Collaborateur {
         this.telephone = telephone;
     }
 
-
     public String getEmailProfessionnelle() {
         return emailProfessionnelle;
     }
 
     public void setEmailProfessionnelle(String emailProfessionnelle) {
         this.emailProfessionnelle = emailProfessionnelle;
-    }
-
-    public TypeCollaborateur getTypeCollaborateur() {
-        return typeCollaborateur;
-    }
-
-    public void setTypeCollaborateur(TypeCollaborateur typeCollaborateur) {
-        this.typeCollaborateur = typeCollaborateur;
     }
 
     public StatutCollaborateur getStatutCollaborateur() {
@@ -117,12 +96,33 @@ public class Collaborateur {
         this.statutCollaborateur = statutCollaborateur;
     }
 
+    public TypeCollaborateur getTypeCollaborateur() {
+        return typeCollaborateur;
+    }
+
+    public void setTypeCollaborateur(TypeCollaborateur typeCollaborateur) {
+        this.typeCollaborateur = typeCollaborateur;
+    }
+
     public Utilisateur getUtilisateurCollaborateur() {
         return utilisateurCollaborateur;
     }
 
     public void setUtilisateurCollaborateur(Utilisateur utilisateurCollaborateur) {
         this.utilisateurCollaborateur = utilisateurCollaborateur;
+    }
+
+    private Collaborateur(Builder builder) {
+        id = builder.id;
+        refCollaborateur = builder.refCollaborateur;
+        dateCreation = builder.dateCreation;
+        nom = builder.nom;
+        prenom = builder.prenom;
+        telephone = builder.telephone;
+        emailProfessionnelle = builder.emailProfessionnelle;
+        statutCollaborateur = builder.statutCollaborateur;
+        typeCollaborateur = builder.typeCollaborateur;
+        utilisateurCollaborateur = builder.utilisateurCollaborateur;
     }
 
 
