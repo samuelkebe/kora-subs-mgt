@@ -35,6 +35,7 @@ public class AuthController {
     @PostMapping("/users/login")
     public ResponseEntity<?> login(@RequestBody @Valid AuthRequest loginRequest, @RequestHeader(value = "X-Terminal-Id", required = false) String terminalId, @RequestHeader(value = "X-Terminal-Model", required = false) String terminalModel, @RequestHeader(value = "X-Terminal-Marque", required = false) String terminalMarque, HttpServletRequest request) throws AccessDeniedException {
         LoginResponse loginResponse = authService.login(loginRequest.getLogin(), loginRequest.getPassword(), terminalId, terminalModel, terminalMarque, AppUtils.getIpAddress(request));
+        System.out.println("Connexion établie : " + loginResponse.getRefCollaborateur());
         return new ResponseEntity<>(loginResponse, HttpStatus.OK);
     }
 
